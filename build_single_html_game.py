@@ -34,6 +34,9 @@ html = f"""<!doctype html>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
   <title>疯狂星期四：打工人突围记</title>
   <style>
     * {{ box-sizing: border-box; }}
@@ -95,7 +98,7 @@ html = f"""<!doctype html>
       <div class="section-title">Boss 数量</div>
       <div class="count-summary"><span>点击卡片 +1，点减号 -1</span><strong id="bossTotal">8</strong></div>
       <button class="primary" id="startBtn">开始突围</button>
-      <p class="note">单文件版已内嵌地图、遮罩和角色素材，可直接把这个 HTML 发给朋友打开游玩。P0 先实现汉堡豹、炸鸡犀牛、可乐水母、鸡块龟。</p>
+      <p class="note">单文件版已内嵌地图、遮罩和角色素材，可直接把这个 HTML 发给朋友打开游玩。P0 先实现汉堡豹、炸鸡犀牛、可乐水母、鸡块龟。当前版本：Boss 计数卡 v2。</p>
     </section>
   </main>
   <section id="result" class="screen hidden">
