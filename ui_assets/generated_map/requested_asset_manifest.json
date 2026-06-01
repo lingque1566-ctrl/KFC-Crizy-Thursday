@@ -1,0 +1,292 @@
+[
+  {
+    "file": "ui_assets/generated_map/requested_tree_broadleaf_01.png",
+    "kind": "tree",
+    "label": "阔叶单棵树 A",
+    "size": [
+      112,
+      125
+    ],
+    "transparent": true
+  },
+  {
+    "file": "ui_assets/generated_map/requested_tree_broadleaf_02.png",
+    "kind": "tree",
+    "label": "阔叶单棵树 B",
+    "size": [
+      104,
+      116
+    ],
+    "transparent": true
+  },
+  {
+    "file": "ui_assets/generated_map/requested_tree_cluster_01.png",
+    "kind": "tree",
+    "label": "混合树簇 A",
+    "size": [
+      178,
+      160
+    ],
+    "transparent": true
+  },
+  {
+    "file": "ui_assets/generated_map/requested_tree_cluster_02.png",
+    "kind": "tree",
+    "label": "混合树簇 B",
+    "size": [
+      160,
+      144
+    ],
+    "transparent": true
+  },
+  {
+    "file": "ui_assets/generated_map/requested_tree_pine_01.png",
+    "kind": "tree",
+    "label": "尖松树 A",
+    "size": [
+      92,
+      132
+    ],
+    "transparent": true
+  },
+  {
+    "file": "ui_assets/generated_map/requested_tree_pine_02.png",
+    "kind": "tree",
+    "label": "尖松树 B",
+    "size": [
+      82,
+      118
+    ],
+    "transparent": true
+  },
+  {
+    "file": "ui_assets/generated_map/requested_fence_horizontal_short_01.png",
+    "kind": "fence",
+    "label": "短横排连续栅栏",
+    "size": [
+      222,
+      67
+    ],
+    "transparent": true
+  },
+  {
+    "file": "ui_assets/generated_map/requested_fence_horizontal_long_01.png",
+    "kind": "fence",
+    "label": "长横排连续栅栏",
+    "size": [
+      394,
+      70
+    ],
+    "transparent": true
+  },
+  {
+    "file": "ui_assets/generated_map/requested_fence_vertical_short_01.png",
+    "kind": "fence",
+    "label": "短竖排连续栅栏",
+    "size": [
+      60,
+      159
+    ],
+    "transparent": true
+  },
+  {
+    "file": "ui_assets/generated_map/requested_fence_vertical_long_01.png",
+    "kind": "fence",
+    "label": "长竖排连续栅栏",
+    "size": [
+      60,
+      233
+    ],
+    "transparent": true
+  },
+  {
+    "file": "ui_assets/generated_map/requested_fence_corner_l_01.png",
+    "kind": "fence",
+    "label": "L 型转角栅栏",
+    "size": [
+      159,
+      114
+    ],
+    "transparent": true
+  },
+  {
+    "file": "ui_assets/generated_map/requested_fence_corner_r_01.png",
+    "kind": "fence",
+    "label": "反向 L 型转角栅栏",
+    "size": [
+      159,
+      114
+    ],
+    "transparent": true
+  },
+  {
+    "file": "ui_assets/generated_map/requested_fence_diagonal_row_01.png",
+    "kind": "fence",
+    "label": "左斜连续栅栏",
+    "size": [
+      294,
+      143
+    ],
+    "transparent": true
+  },
+  {
+    "file": "ui_assets/generated_map/requested_fence_diagonal_row_02.png",
+    "kind": "fence",
+    "label": "右斜连续栅栏",
+    "size": [
+      293,
+      144
+    ],
+    "transparent": true
+  },
+  {
+    "file": "ui_assets/generated_map/requested_fence_broken_row_01.png",
+    "kind": "fence",
+    "label": "断续横排栅栏",
+    "size": [
+      318,
+      67
+    ],
+    "transparent": true
+  },
+  {
+    "file": "ui_assets/generated_map/requested_pond_small_01.png",
+    "kind": "water",
+    "label": "小水塘",
+    "size": [
+      190,
+      164
+    ],
+    "transparent": true
+  },
+  {
+    "file": "ui_assets/generated_map/requested_pond_large_01.png",
+    "kind": "water",
+    "label": "大水塘",
+    "size": [
+      320,
+      172
+    ],
+    "transparent": true
+  },
+  {
+    "file": "ui_assets/generated_map/requested_pond_round_01.png",
+    "kind": "water",
+    "label": "圆形水塘变体",
+    "size": [
+      220,
+      189
+    ],
+    "transparent": true
+  },
+  {
+    "file": "ui_assets/generated_map/requested_rock_single_01.png",
+    "kind": "rock",
+    "label": "单石块 A",
+    "size": [
+      72,
+      70
+    ],
+    "transparent": true
+  },
+  {
+    "file": "ui_assets/generated_map/requested_rock_single_02.png",
+    "kind": "rock",
+    "label": "单石块 B",
+    "size": [
+      62,
+      60
+    ],
+    "transparent": true
+  },
+  {
+    "file": "ui_assets/generated_map/requested_rock_cluster_01.png",
+    "kind": "rock",
+    "label": "石头簇 A",
+    "size": [
+      150,
+      123
+    ],
+    "transparent": true
+  },
+  {
+    "file": "ui_assets/generated_map/requested_rock_cluster_02.png",
+    "kind": "rock",
+    "label": "石头簇 B",
+    "size": [
+      132,
+      109
+    ],
+    "transparent": true
+  },
+  {
+    "file": "ui_assets/generated_map/requested_rock_line_01.png",
+    "kind": "rock",
+    "label": "连续石块组",
+    "size": [
+      238,
+      108
+    ],
+    "transparent": true
+  },
+  {
+    "file": "ui_assets/generated_map/requested_grass_clump_01.png",
+    "kind": "grass",
+    "label": "草丛单元 A",
+    "size": [
+      118,
+      130
+    ],
+    "transparent": true
+  },
+  {
+    "file": "ui_assets/generated_map/requested_grass_clump_02.png",
+    "kind": "grass",
+    "label": "草丛单元 B",
+    "size": [
+      150,
+      99
+    ],
+    "transparent": true
+  },
+  {
+    "file": "ui_assets/generated_map/requested_grass_clump_03.png",
+    "kind": "grass",
+    "label": "草丛单元 C",
+    "size": [
+      98,
+      108
+    ],
+    "transparent": true
+  },
+  {
+    "file": "ui_assets/generated_map/requested_start_flag_01.png",
+    "kind": "marker",
+    "label": "起点旗帜",
+    "size": [
+      78,
+      118
+    ],
+    "transparent": true
+  },
+  {
+    "file": "ui_assets/generated_map/requested_exit_gate_01.png",
+    "kind": "marker",
+    "label": "终点拱门",
+    "size": [
+      104,
+      80
+    ],
+    "transparent": true
+  },
+  {
+    "file": "ui_assets/generated_map/requested_grass_texture_941x1672.png",
+    "kind": "grass_texture",
+    "label": "原始地图草坪底纹，无池塘/树木/栅栏/石头",
+    "size": [
+      941,
+      1672
+    ],
+    "transparent": false
+  }
+]

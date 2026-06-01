@@ -1,0 +1,478 @@
+from __future__ import annotations
+
+import base64
+import json
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parent
+
+
+def data_url(path: str) -> str:
+    p = ROOT / path
+    mime = "image/jpeg" if p.suffix.lower() in {".jpg", ".jpeg"} else "image/png"
+    return f"data:{mime};base64," + base64.b64encode(p.read_bytes()).decode("ascii")
+
+
+grid = json.loads((ROOT / "原始地图_UI网格参数.json").read_text(encoding="utf-8"))
+
+assets = {
+    "map": data_url("ui_assets/original_map_for_game.jpg"),
+    "mask": data_url("ui_assets/map_passability_mask.png"),
+    "regions": data_url("ui_assets/map_region_classified.png"),
+    "playerFront": data_url("ui_assets/player_matingti_front.png"),
+    "playerBack": data_url("ui_assets/player_matingti_back.png"),
+    "playerSide": data_url("ui_assets/player_matingti_side.png"),
+    "burger": data_url("ui_assets/boss_2_汉堡豹.png"),
+    "jelly": data_url("ui_assets/boss_3_可乐水母.png"),
+    "rhino": data_url("ui_assets/boss_4_炸鸡犀牛.png"),
+    "turtle": data_url("ui_assets/boss_6_鸡块龟.png"),
+}
+
+html = f"""<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <title>疯狂星期四：打工人突围记</title>
+  <style>
+    * {{ box-sizing: border-box; }}
+    html, body {{ width: 100%; height: 100%; margin: 0; overflow: hidden; background: #152117; color: #253323; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif; }}
+    button, input {{ font: inherit; }}
+    #gameCanvas {{ position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; background: #162319; touch-action: none; }}
+    .screen {{ position: fixed; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center; padding: 18px; background: linear-gradient(180deg, #fff8ed 0%, #f6f9e9 48%, #d9f0c8 100%); }}
+    .panel {{ width: min(680px, 100%); max-height: min(780px, 94vh); overflow: auto; padding: 22px; border-radius: 18px; background: rgba(255,255,255,.9); border: 2px solid rgba(203,42,39,.14); box-shadow: 0 18px 50px rgba(65, 42, 17, .16); }}
+    h1 {{ margin: 0 0 8px; color: #c72125; font-size: clamp(28px, 7vw, 46px); line-height: 1.05; letter-spacing: 0; }}
+    .subtitle {{ margin: 0 0 18px; color: #5b6b42; font-size: 15px; line-height: 1.6; }}
+    .section-title {{ margin: 18px 0 10px; font-weight: 800; color: #304427; }}
+    .boss-grid {{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }}
+    .boss-card {{ display: flex; gap: 10px; align-items: center; min-height: 76px; border: 2px solid #e7dfc8; background: #fffdf8; border-radius: 12px; padding: 9px; color: #2e3a27; cursor: pointer; transition: .16s ease; }}
+    .boss-card input {{ width: 18px; height: 18px; accent-color: #cf262b; flex: 0 0 auto; }}
+    .boss-card img {{ width: 46px; height: 46px; object-fit: contain; flex: 0 0 auto; }}
+    .boss-card strong {{ display: block; font-size: 14px; }}
+    .boss-card span {{ display: block; margin-top: 3px; color: #71805d; font-size: 12px; line-height: 1.25; }}
+    .boss-card.enabled:has(input:checked) {{ border-color: #cf262b; box-shadow: 0 8px 18px rgba(207,38,43,.12); transform: translateY(-1px); }}
+    .boss-card.locked {{ opacity: .52; cursor: not-allowed; }}
+    .count-row {{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }}
+    .count-row label {{ display: flex; justify-content: center; align-items: center; gap: 6px; min-height: 42px; border-radius: 12px; border: 2px solid #e7dfc8; background: #fffdf8; font-weight: 800; }}
+    .count-row input {{ accent-color: #cf262b; }}
+    .primary {{ width: 100%; min-height: 52px; margin-top: 18px; border: 0; border-radius: 14px; color: #fff; background: #cf262b; font-weight: 900; box-shadow: 0 10px 20px rgba(207,38,43,.24); }}
+    .note {{ margin: 10px 0 0; color: #7a6f55; font-size: 12px; line-height: 1.5; }}
+    #hud {{ position: fixed; inset: 0; z-index: 4; pointer-events: none; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.32); }}
+    .hud-top {{ position: absolute; top: max(10px, env(safe-area-inset-top)); left: 10px; right: 10px; display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }}
+    .hud-pill {{ min-width: 72px; padding: 8px 10px; border-radius: 12px; background: rgba(21, 33, 23, .62); backdrop-filter: blur(8px); font-size: 13px; font-weight: 800; line-height: 1.35; }}
+    #miniMap {{ width: 94px; height: 167px; border-radius: 10px; border: 2px solid rgba(255,255,255,.72); background: rgba(255,255,255,.18); }}
+    #toast {{ position: absolute; left: 50%; bottom: max(22px, env(safe-area-inset-bottom)); transform: translateX(-50%); max-width: calc(100vw - 28px); padding: 9px 12px; border-radius: 999px; background: rgba(21,33,23,.7); font-size: 13px; opacity: 0; transition: opacity .2s ease; }}
+    #result .panel {{ text-align: center; max-width: 460px; }}
+    #result h2 {{ margin: 0 0 10px; color: #c72125; font-size: 34px; }}
+    .hidden {{ display: none !important; }}
+    @media (max-width: 430px) {{
+      .screen {{ padding: 12px; }}
+      .panel {{ padding: 16px; border-radius: 16px; }}
+      .boss-grid {{ grid-template-columns: 1fr; }}
+      .boss-card {{ min-height: 64px; }}
+      .boss-card img {{ width: 40px; height: 40px; }}
+    }}
+  </style>
+</head>
+<body>
+  <canvas id="gameCanvas"></canvas>
+  <div id="hud" class="hidden">
+    <div class="hud-top">
+      <canvas id="miniMap" width="94" height="167"></canvas>
+      <div class="hud-pill">生命 <span id="hpText">10</span><br>护盾 <span id="shieldText">0</span></div>
+    </div>
+    <div id="toast">按住任意位置拖动移动</div>
+  </div>
+  <main id="start" class="screen">
+    <section class="panel">
+      <h1>疯狂星期四：打工人突围记</h1>
+      <p class="subtitle">扮演马不停蹄，在快餐荒野里绕开食物动物 Boss，穿过草丛和窄路，从出口准点下班。</p>
+      <div class="section-title">P0 Boss 类型</div>
+      <div id="bossGrid" class="boss-grid"></div>
+      <div class="section-title">Boss 数量</div>
+      <div class="count-row">
+        <label><input type="radio" name="count" value="5">5</label>
+        <label><input type="radio" name="count" value="8" checked>8</label>
+        <label><input type="radio" name="count" value="10">10</label>
+        <label><input type="radio" name="count" value="15">15</label>
+      </div>
+      <button class="primary" id="startBtn">开始突围</button>
+      <p class="note">单文件版已内嵌地图、遮罩和角色素材，可直接把这个 HTML 发给朋友打开游玩。P0 先实现汉堡豹、炸鸡犀牛、可乐水母、鸡块龟。</p>
+    </section>
+  </main>
+  <section id="result" class="screen hidden">
+    <div class="panel">
+      <h2 id="resultTitle">突围成功</h2>
+      <p id="resultCopy" class="subtitle"></p>
+      <button class="primary" id="againBtn">再来一局</button>
+      <button class="primary" id="configBtn" style="background:#2f6b41;margin-top:10px;">返回配置</button>
+    </div>
+  </section>
+  <script>
+  const ASSETS = {json.dumps(assets, ensure_ascii=False)};
+  const GRID = {json.dumps(grid, ensure_ascii=False)};
+  const BOSS_DEFS = [
+    {{ id: "burger", name: "汉堡豹", img: ASSETS.burger, desc: "直线冲刺，撞墙折返", enabled: true }},
+    {{ id: "rhino", name: "炸鸡犀牛", img: ASSETS.rhino, desc: "红圈预警后震地", enabled: true }},
+    {{ id: "jelly", name: "可乐水母", img: ASSETS.jelly, desc: "岸边弹出 2 格", enabled: true }},
+    {{ id: "turtle", name: "鸡块龟", img: ASSETS.turtle, desc: "碰到后旋转反弹", enabled: true }},
+    {{ id: "fries", name: "薯条虫", img: ASSETS.burger, desc: "后续版本", enabled: false }},
+    {{ id: "bat", name: "炸鸡翼蝠", img: ASSETS.rhino, desc: "后续版本", enabled: false }},
+    {{ id: "hamster", name: "鸡米花仓鼠", img: ASSETS.turtle, desc: "后续版本", enabled: false }},
+    {{ id: "lion", name: "原味鸡狮", img: ASSETS.burger, desc: "后续版本", enabled: false }},
+    {{ id: "owl", name: "蛋挞鸮", img: ASSETS.jelly, desc: "后续版本", enabled: false }}
+  ];
+  const canvas = document.getElementById("gameCanvas");
+  const ctx = canvas.getContext("2d");
+  const mini = document.getElementById("miniMap");
+  const miniCtx = mini.getContext("2d");
+  const hud = document.getElementById("hud");
+  const startScreen = document.getElementById("start");
+  const resultScreen = document.getElementById("result");
+  const hpText = document.getElementById("hpText");
+  const shieldText = document.getElementById("shieldText");
+  const toast = document.getElementById("toast");
+  const cell = GRID.cell_size_px;
+  const world = {{ w: GRID.image_width_px, h: GRID.image_height_px }};
+  const img = {{}};
+  const off = {{}};
+  let state = "start";
+  let last = 0;
+  let camera = {{ x: 0, y: 0, scale: 1, shake: 0 }};
+  let keys = new Set();
+  let pointer = {{ active: false, id: null, sx: 0, sy: 0, x: 0, y: 0 }};
+  let config = {{ bosses: ["burger", "rhino", "jelly", "turtle"], count: 8 }};
+  let player, bosses, armors, warnings, particles, rngSeed;
+
+  function loadImage(src) {{
+    return new Promise((resolve, reject) => {{
+      const im = new Image();
+      im.onload = () => resolve(im);
+      im.onerror = reject;
+      im.src = src;
+    }});
+  }}
+  async function boot() {{
+    for (const [k, v] of Object.entries(ASSETS)) img[k] = await loadImage(v);
+    for (const k of ["mask", "regions"]) {{
+      const c = document.createElement("canvas");
+      c.width = img[k].width; c.height = img[k].height;
+      const cx = c.getContext("2d", {{ willReadFrequently: true }});
+      cx.drawImage(img[k], 0, 0);
+      off[k] = {{ canvas: c, ctx: cx, data: cx.getImageData(0, 0, c.width, c.height).data }};
+    }}
+    buildStart();
+    resize();
+    requestAnimationFrame(loop);
+  }}
+  function buildStart() {{
+    const grid = document.getElementById("bossGrid");
+    grid.innerHTML = "";
+    BOSS_DEFS.forEach((b, i) => {{
+      const label = document.createElement("label");
+      label.className = "boss-card " + (b.enabled ? "enabled" : "locked");
+      label.innerHTML = `<input type="checkbox" value="${{b.id}}" ${{b.enabled ? "" : "disabled"}} ${{i < 4 ? "checked" : ""}}><img src="${{b.img}}" alt=""><div><strong>${{b.name}}</strong><span>${{b.desc}}</span></div>`;
+      grid.appendChild(label);
+    }});
+  }}
+  function resize() {{
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.floor(innerWidth * dpr);
+    canvas.height = Math.floor(innerHeight * dpr);
+    canvas.style.width = innerWidth + "px";
+    canvas.style.height = innerHeight + "px";
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    camera.scale = Math.min(innerWidth / (cell * 10), innerHeight / (cell * 20));
+    camera.scale = Math.max(1, Math.min(camera.scale, 2.2));
+  }}
+  function rand() {{
+    rngSeed = (rngSeed * 1664525 + 1013904223) >>> 0;
+    return rngSeed / 4294967296;
+  }}
+  function pixel(dataObj, x, y) {{
+    x = Math.max(0, Math.min(world.w - 1, x | 0));
+    y = Math.max(0, Math.min(world.h - 1, y | 0));
+    const i = (y * world.w + x) * 4;
+    const d = dataObj.data;
+    return [d[i], d[i + 1], d[i + 2], d[i + 3]];
+  }}
+  function isPassable(x, y) {{
+    const p = pixel(off.mask, x, y);
+    return p[0] > 160 && p[1] > 160 && p[2] > 160;
+  }}
+  function regionAt(x, y) {{
+    const p = pixel(off.regions, x, y);
+    if (p[0] > 105 && p[0] < 130 && p[1] > 175 && p[1] < 200 && p[2] > 135 && p[2] < 165) return "grass";
+    if (p[0] > 105 && p[0] < 130 && p[1] > 135 && p[1] < 165 && p[2] > 175 && p[2] < 195) return "water";
+    return isPassable(x, y) ? "background" : "blocked";
+  }}
+  function canStand(x, y, r = 10) {{
+    return isPassable(x, y) && isPassable(x - r, y - r) && isPassable(x + r, y - r) && isPassable(x - r, y + r) && isPassable(x + r, y + r);
+  }}
+  function isGrass(x, y) {{ return regionAt(x, y) === "grass"; }}
+  function isWater(x, y) {{ return regionAt(x, y) === "water"; }}
+  function findSpot(nearWater = false) {{
+    for (let tries = 0; tries < 5000; tries++) {{
+      const x = 40 + rand() * (world.w - 80);
+      const y = 130 + rand() * (world.h - 230);
+      const ds = Math.hypot(x - player.x, y - player.y);
+      const de = Math.hypot(x - exit.x, y - exit.y);
+      if (ds < 180 || de < 120 || !canStand(x, y, 13)) continue;
+      if (nearWater) {{
+        let ok = false;
+        for (const a of [0, Math.PI / 2, Math.PI, Math.PI * 1.5]) if (isWater(x + Math.cos(a) * 36, y + Math.sin(a) * 36)) ok = true;
+        if (!ok) continue;
+      }}
+      return {{ x, y }};
+    }}
+    return {{ x: 470, y: 840 }};
+  }}
+  const exit = {{ x: GRID.editor_markers.exit_cell_approx.x * cell + 12, y: GRID.editor_markers.exit_cell_approx.y * cell + 12, r: 34 }};
+  function startGame() {{
+    const selected = [...document.querySelectorAll("#bossGrid input:checked")].map(el => el.value);
+    config.bosses = selected.length ? selected : ["burger"];
+    config.count = Number(document.querySelector("input[name=count]:checked").value || 8);
+    rngSeed = 123456789 + config.count * 97 + config.bosses.join("").length;
+    player = {{ x: GRID.editor_markers.start_cell_approx.x * cell + 12, y: GRID.editor_markers.start_cell_approx.y * cell + 12, dir: "front", hp: 10, shield: 0, inv: 0, hidden: false, hurtFlash: 0 }};
+    bosses = []; armors = []; warnings = []; particles = [];
+    const armorCount = config.count >= 15 ? 7 : config.count >= 10 ? 5 : 4;
+    for (let i = 0; i < armorCount; i++) armors.push({{ ...findSpot(false), taken: false, pulse: rand() * 10 }});
+    for (let i = 0; i < config.count; i++) {{
+      const type = config.bosses[i % config.bosses.length];
+      const nearWater = type === "jelly";
+      const p = findSpot(nearWater);
+      bosses.push(makeBoss(type, p.x, p.y, i));
+    }}
+    state = "game";
+    startScreen.classList.add("hidden");
+    resultScreen.classList.add("hidden");
+    hud.classList.remove("hidden");
+    showToast("按住任意位置拖动移动，冲到右上角出口");
+    updateHud();
+  }}
+  function makeBoss(type, x, y, i) {{
+    const dir = [[1,0],[-1,0],[0,1],[0,-1]][i % 4];
+    return {{ type, x, y, ox: x, oy: y, vx: dir[0], vy: dir[1], phase: rand() * 5, cd: rand() * 2, state: "idle", stun: 0, inv: 0, size: type === "rhino" ? 56 : 48, angle: 0, warning: 0 }};
+  }}
+  function getInputVector() {{
+    let x = 0, y = 0;
+    if (keys.has("arrowleft") || keys.has("a")) x--;
+    if (keys.has("arrowright") || keys.has("d")) x++;
+    if (keys.has("arrowup") || keys.has("w")) y--;
+    if (keys.has("arrowdown") || keys.has("s")) y++;
+    if (pointer.active) {{
+      const dx = pointer.x - pointer.sx, dy = pointer.y - pointer.sy;
+      if (Math.hypot(dx, dy) > 8) {{
+        if (Math.abs(dx) > Math.abs(dy)) {{ x = Math.sign(dx); y = 0; }}
+        else {{ y = Math.sign(dy); x = 0; }}
+      }}
+    }}
+    if (x && y) {{ if (Math.abs(x) > Math.abs(y)) y = 0; else x = 0; }}
+    return {{ x, y }};
+  }}
+  function tryMove(obj, dx, dy, r = 12) {{
+    if (!dx && !dy) return true;
+    const nx = Math.max(8, Math.min(world.w - 8, obj.x + dx));
+    const ny = Math.max(8, Math.min(world.h - 8, obj.y + dy));
+    if (canStand(nx, ny, r)) {{ obj.x = nx; obj.y = ny; return true; }}
+    if (canStand(obj.x + dx, obj.y, r)) {{ obj.x += dx; return true; }}
+    if (canStand(obj.x, obj.y + dy, r)) {{ obj.y += dy; return true; }}
+    camera.shake = Math.max(camera.shake, regionAt(nx, ny) === "water" ? 0 : 0.12);
+    return false;
+  }}
+  function damage(amount) {{
+    if (player.inv > 0 || player.hidden) return;
+    if (player.shield > 0) {{
+      const used = Math.min(player.shield, amount);
+      player.shield -= used; amount -= used;
+    }}
+    player.hp -= amount;
+    player.inv = 1.0; player.hurtFlash = 0.25; camera.shake = 0.22;
+    if (navigator.vibrate) navigator.vibrate(60);
+    updateHud();
+    if (player.hp <= 0) endGame(false);
+  }}
+  function update(dt) {{
+    const v = getInputVector();
+    const speed = cell * 2;
+    tryMove(player, v.x * speed * dt, v.y * speed * dt, 10);
+    if (v.x < 0) player.dir = "left"; else if (v.x > 0) player.dir = "right"; else if (v.y < 0) player.dir = "back"; else if (v.y > 0) player.dir = "front";
+    player.hidden = isGrass(player.x, player.y);
+    player.inv = Math.max(0, player.inv - dt);
+    player.hurtFlash = Math.max(0, player.hurtFlash - dt);
+    camera.shake = Math.max(0, camera.shake - dt);
+    for (const a of armors) {{
+      a.pulse += dt;
+      if (!a.taken && Math.hypot(player.x - a.x, player.y - a.y) < 26) {{
+        a.taken = true; player.shield += 3; updateHud(); showToast("护盾 +3，打工人的工牌硬了一点");
+      }}
+    }}
+    bosses.forEach(b => updateBoss(b, dt));
+    warnings = warnings.filter(w => (w.t -= dt) > 0);
+    particles = particles.filter(p => (p.t -= dt) > 0);
+    if (Math.hypot(player.x - exit.x, player.y - exit.y) < exit.r) endGame(true);
+    updateCamera();
+  }}
+  function updateBoss(b, dt) {{
+    b.phase += dt; b.cd -= dt; b.inv = Math.max(0, b.inv - dt); b.stun = Math.max(0, b.stun - dt);
+    const hitPlayer = Math.hypot(player.x - b.x, player.y - b.y) < (b.size * 0.46 + 12);
+    if (b.type === "burger") {{
+      const sp = cell * 2.4;
+      if (b.cd < 0) {{ warnings.push({{ kind: "line", x: b.x, y: b.y, vx: b.vx, vy: b.vy, t: .35 }}); b.cd = 2.6; }}
+      const moved = tryMove(b, b.vx * sp * dt, b.vy * sp * dt, 16);
+      if (!moved || isGrass(b.x + b.vx * 16, b.y + b.vy * 16)) {{ b.vx *= -1; b.vy *= -1; b.cd = .4; }}
+      if (hitPlayer && !player.hidden) damage(1);
+    }} else if (b.type === "rhino") {{
+      if (b.cd < 0) {{ b.warning = .55; b.cd = 3.6; warnings.push({{ kind: "circle", x: b.x, y: b.y, r: cell * 2, t: .55 }}); }}
+      if (b.warning > 0) {{
+        b.warning -= dt;
+        if (b.warning <= 0 && Math.hypot(player.x - b.x, player.y - b.y) <= cell * 2) damage(1);
+      }} else {{
+        if (rand() < .01) {{ const dirs = [[1,0],[-1,0],[0,1],[0,-1]]; const d = dirs[(rand()*4)|0]; b.vx=d[0]; b.vy=d[1]; }}
+        if (!tryMove(b, b.vx * cell * 1.2 * dt, b.vy * cell * 1.2 * dt, 18)) {{ b.vx *= -1; b.vy *= -1; }}
+      }}
+    }} else if (b.type === "jelly") {{
+      if (b.cd < 0 && Math.hypot(player.x - b.x, player.y - b.y) < cell * 4) {{
+        if (!player.hidden) {{
+          const dx = player.x - b.x, dy = player.y - b.y;
+          const ax = Math.abs(dx) > Math.abs(dy) ? Math.sign(dx) : 0;
+          const ay = ax ? 0 : Math.sign(dy);
+          warnings.push({{ kind: "line", x: b.x, y: b.y, vx: ax, vy: ay, t: .45, len: cell * 2 }});
+          setTimeout(() => {{
+            if (state === "game" && Math.abs((player.x - b.x) * ax + (player.y - b.y) * ay) < cell * 2.5 && Math.hypot(player.x - b.x, player.y - b.y) < cell * 3) damage(1);
+          }}, 450);
+        }}
+        b.cd = 3.2;
+      }}
+      b.x = b.ox + Math.sin(b.phase) * 16; b.y = b.oy + Math.cos(b.phase * .7) * 12;
+    }} else if (b.type === "turtle") {{
+      if (b.stun > 0) return;
+      if (b.state === "idle" && hitPlayer) {{
+        b.state = "spin";
+        const dx = player.x - b.x, dy = player.y - b.y;
+        if (Math.abs(dx) > Math.abs(dy)) {{ b.vx = Math.sign(dx) || 1; b.vy = 0; }} else {{ b.vx = 0; b.vy = Math.sign(dy) || 1; }}
+        b.bounces = 0; b.cd = 4;
+      }}
+      if (b.state === "spin") {{
+        b.angle += dt * 14;
+        const moved = tryMove(b, b.vx * cell * 4 * dt, b.vy * cell * 4 * dt, 15);
+        if (!moved) {{ b.vx *= -1; b.vy *= -1; b.bounces++; }}
+        if (hitPlayer && !player.hidden) damage(1);
+        if (b.bounces >= 2 || (b.cd -= dt) < 0) {{ b.state = "idle"; b.stun = 1.2; }}
+      }}
+    }}
+  }}
+  function updateCamera() {{
+    const viewW = innerWidth / camera.scale, viewH = innerHeight / camera.scale;
+    camera.x += (player.x - viewW / 2 - camera.x) * .15;
+    camera.y += (player.y - viewH / 2 - camera.y) * .15;
+    camera.x = Math.max(0, Math.min(world.w - viewW, camera.x));
+    camera.y = Math.max(0, Math.min(world.h - viewH, camera.y));
+  }}
+  function render() {{
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    if (state !== "game") return;
+    const sx = camera.shake ? (Math.random() - .5) * camera.shake * 24 : 0;
+    const sy = camera.shake ? (Math.random() - .5) * camera.shake * 24 : 0;
+    ctx.save();
+    ctx.translate(sx, sy);
+    ctx.scale(camera.scale, camera.scale);
+    ctx.translate(-camera.x, -camera.y);
+    ctx.drawImage(img.map, 0, 0);
+    drawExit();
+    drawArmors();
+    drawWarnings();
+    bosses.forEach(drawBoss);
+    drawPlayer();
+    ctx.restore();
+    if (player.hurtFlash > 0) {{
+      ctx.fillStyle = `rgba(218, 31, 39, ${{player.hurtFlash * .7}})`;
+      ctx.fillRect(0, 0, innerWidth, innerHeight);
+    }}
+    drawMiniMap();
+  }}
+  function drawExit() {{
+    ctx.save();
+    ctx.globalAlpha = .88 + Math.sin(performance.now()/260) * .12;
+    ctx.fillStyle = "rgba(255, 232, 75, .36)";
+    ctx.beginPath(); ctx.arc(exit.x, exit.y, exit.r, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "#cf262b"; ctx.lineWidth = 4; ctx.stroke();
+    ctx.fillStyle = "#cf262b"; ctx.font = "700 16px sans-serif"; ctx.textAlign = "center"; ctx.fillText("出口", exit.x, exit.y + 5);
+    ctx.restore();
+  }}
+  function drawArmors() {{
+    for (const a of armors) if (!a.taken) {{
+      ctx.save(); ctx.translate(a.x, a.y + Math.sin(a.pulse * 4) * 2);
+      ctx.fillStyle = "#2f75d6"; ctx.strokeStyle = "#fff"; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(0,-15); ctx.lineTo(15,-8); ctx.lineTo(10,14); ctx.lineTo(0,20); ctx.lineTo(-10,14); ctx.lineTo(-15,-8); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.restore();
+    }}
+  }}
+  function drawWarnings() {{
+    for (const w of warnings) {{
+      ctx.save(); ctx.globalAlpha = Math.min(.55, w.t * 1.5); ctx.fillStyle = "rgba(220,35,42,.42)"; ctx.strokeStyle = "rgba(220,35,42,.9)"; ctx.lineWidth = 3;
+      if (w.kind === "circle") {{ ctx.beginPath(); ctx.arc(w.x, w.y, w.r, 0, Math.PI*2); ctx.fill(); ctx.stroke(); }}
+      else {{ const len = w.len || cell * 5; ctx.beginPath(); ctx.moveTo(w.x, w.y); ctx.lineTo(w.x + w.vx * len, w.y + w.vy * len); ctx.stroke(); }}
+      ctx.restore();
+    }}
+  }}
+  function drawSprite(im, x, y, w, h, flip=false, alpha=1, angle=0) {{
+    ctx.save(); ctx.translate(x, y); ctx.rotate(angle); ctx.globalAlpha = alpha; if (flip) ctx.scale(-1, 1); ctx.drawImage(im, -w/2, -h, w, h); ctx.restore();
+  }}
+  function drawBoss(b) {{
+    const map = {{ burger: img.burger, rhino: img.rhino, jelly: img.jelly, turtle: img.turtle }};
+    const h = b.size * 1.25, w = b.size;
+    drawSprite(map[b.type], b.x, b.y + 16, w, h, b.vx > 0 && b.type !== "jelly", 1, b.type === "turtle" && b.state === "spin" ? b.angle : 0);
+  }}
+  function drawPlayer() {{
+    let im = img.playerFront, flip = false;
+    if (player.dir === "back") im = img.playerBack;
+    if (player.dir === "left" || player.dir === "right") {{ im = img.playerSide; flip = player.dir === "right"; }}
+    const alpha = player.hidden ? .48 : 1;
+    if (player.inv > 0 && Math.floor(player.inv * 18) % 2 === 0) ctx.globalCompositeOperation = "screen";
+    drawSprite(im, player.x, player.y + 20, 42, 74, flip, alpha);
+    ctx.globalCompositeOperation = "source-over";
+    if (player.hidden) {{
+      ctx.strokeStyle = "rgba(255,255,255,.9)"; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(player.x, player.y - 18, 18, 30, 0, 0, Math.PI*2); ctx.stroke();
+    }}
+  }}
+  function drawMiniMap() {{
+    miniCtx.clearRect(0,0,mini.width,mini.height);
+    miniCtx.drawImage(img.mask, 0, 0, mini.width, mini.height);
+    const sx = mini.width/world.w, sy = mini.height/world.h;
+    miniCtx.fillStyle = "#d5222a"; bosses.forEach(b => {{ miniCtx.beginPath(); miniCtx.arc(b.x*sx, b.y*sy, 2.4, 0, Math.PI*2); miniCtx.fill(); }});
+    miniCtx.fillStyle = "#ffe34d"; miniCtx.fillRect(exit.x*sx-2, exit.y*sy-2, 4, 4);
+    miniCtx.fillStyle = "#2b78ff"; miniCtx.beginPath(); miniCtx.arc(player.x*sx, player.y*sy, 3, 0, Math.PI*2); miniCtx.fill();
+  }}
+  function loop(t) {{
+    const dt = Math.min(.04, (t - last) / 1000 || 0); last = t;
+    if (state === "game") update(dt);
+    render();
+    requestAnimationFrame(loop);
+  }}
+  function updateHud() {{ hpText.textContent = Math.max(0, Math.ceil(player.hp)); shieldText.textContent = player.shield; }}
+  function showToast(text) {{ toast.textContent = text; toast.style.opacity = 1; clearTimeout(showToast.timer); showToast.timer = setTimeout(() => toast.style.opacity = 0, 2200); }}
+  function endGame(win) {{
+    state = "end"; hud.classList.add("hidden"); resultScreen.classList.remove("hidden");
+    document.getElementById("resultTitle").textContent = win ? "突围成功" : "下班失败";
+    document.getElementById("resultCopy").textContent = win ? "你穿过快餐荒野，准点抵达出口。今天的工牌很硬。" : "Boss 们完成了今日绩效复盘。再来一局，把路线背下来。";
+  }}
+  document.getElementById("startBtn").addEventListener("click", startGame);
+  document.getElementById("againBtn").addEventListener("click", startGame);
+  document.getElementById("configBtn").addEventListener("click", () => {{ resultScreen.classList.add("hidden"); startScreen.classList.remove("hidden"); state = "start"; }});
+  addEventListener("resize", resize);
+  addEventListener("keydown", e => keys.add(e.key.toLowerCase()));
+  addEventListener("keyup", e => keys.delete(e.key.toLowerCase()));
+  canvas.addEventListener("pointerdown", e => {{ if (state !== "game") return; pointer = {{ active: true, id: e.pointerId, sx: e.clientX, sy: e.clientY, x: e.clientX, y: e.clientY }}; canvas.setPointerCapture(e.pointerId); }});
+  canvas.addEventListener("pointermove", e => {{ if (pointer.active && e.pointerId === pointer.id) {{ pointer.x = e.clientX; pointer.y = e.clientY; }} }});
+  canvas.addEventListener("pointerup", e => {{ if (e.pointerId === pointer.id) pointer.active = false; }});
+  canvas.addEventListener("pointercancel", () => pointer.active = false);
+  boot();
+  </script>
+</body>
+</html>
+"""
+
+(ROOT / "index.html").write_text(html, encoding="utf-8")
+print("Wrote index.html", len(html))

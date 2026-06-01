@@ -1,0 +1,3706 @@
+{
+  "sourceRegionImage": "地图区域划分.jpg",
+  "grassTexture": "ui_assets/草地纹理.png",
+  "renderedMap": "ui_assets/区域要素地图.png",
+  "passabilityMask": "ui_assets/map_passability_mask.png",
+  "passableRegions": [
+    "background",
+    "grass"
+  ],
+  "blockedRegions": [
+    "fence",
+    "rock",
+    "tree",
+    "water"
+  ],
+  "regionColors": {
+    "fence": "#f4d47b",
+    "rock": "#646464",
+    "tree": "#2e7451",
+    "grass": "#73b995",
+    "water": "#7396b9",
+    "background": "#ffffff"
+  },
+  "placements": [
+    {
+      "region": "grass",
+      "source": "ui_assets/generated_map/origin_wild_grass_unit_02.png",
+      "x": 254,
+      "y": 40,
+      "w": 78,
+      "h": 55,
+      "centerX": 293,
+      "centerY": 68
+    },
+    {
+      "region": "grass",
+      "source": "ui_assets/generated_map/mapgen_wild_grass_02.png",
+      "x": 555,
+      "y": 20,
+      "w": 107,
+      "h": 73,
+      "centerX": 609,
+      "centerY": 57
+    },
+    {
+      "region": "grass",
+      "source": "ui_assets/generated_map/mapgen_wild_grass_01.png",
+      "x": 288,
+      "y": 95,
+      "w": 81,
+      "h": 87,
+      "centerX": 329,
+      "centerY": 139
+    },
+    {
+      "region": "grass",
+      "source": "ui_assets/generated_map/origin_wild_grass_unit_02.png",
+      "x": 703,
+      "y": 102,
+      "w": 102,
+      "h": 71,
+      "centerX": 754,
+      "centerY": 138
+    },
+    {
+      "region": "grass",
+      "source": "ui_assets/generated_map/origin_wild_grass_unit_03.png",
+      "x": 780,
+      "y": 95,
+      "w": 92,
+      "h": 90,
+      "centerX": 826,
+      "centerY": 140
+    },
+    {
+      "region": "grass",
+      "source": "ui_assets/generated_map/mapgen_wild_grass_02.png",
+      "x": 74,
+      "y": 136,
+      "w": 104,
+      "h": 71,
+      "centerX": 126,
+      "centerY": 172
+    },
+    {
+      "region": "grass",
+      "source": "ui_assets/generated_map/mapgen_wild_grass_02.png",
+      "x": 847,
+      "y": 154,
+      "w": 77,
+      "h": 52,
+      "centerX": 886,
+      "centerY": 180
+    },
+    {
+      "region": "grass",
+      "source": "ui_assets/generated_map/origin_wild_grass_unit_01.png",
+      "x": 374,
+      "y": 228,
+      "w": 98,
+      "h": 102,
+      "centerX": 423,
+      "centerY": 279
+    },
+    {
+      "region": "grass",
+      "source": "ui_assets/generated_map/mapgen_wild_grass_01.png",
+      "x": 453,
+      "y": 185,
+      "w": 109,
+      "h": 117,
+      "centerX": 508,
+      "centerY": 244
+    },
+    {
+      "region": "grass",
+      "source": "ui_assets/generated_map/mapgen_wild_grass_02.png",
+      "x": 537,
+      "y": 233,
+      "w": 99,
+      "h": 67,
+      "centerX": 587,
+      "centerY": 267
+    },
+    {
+      "region": "grass",
+      "source": "ui_assets/generated_map/origin_wild_grass_unit_01.png",
+      "x": 845,
+      "y": 202,
+      "w": 68,
+      "h": 71,
+      "centerX": 879,
+      "centerY": 238
+    },
+    {
+      "region": "grass",
+      "source": "ui_assets/generated_map/mapgen_wild_grass_02.png",
+      "x": 451,
+      "y": 312,
+      "w": 86,
+      "h": 58,
+      "centerX": 494,
+      "centerY": 341
+    },
+    {
+      "region": "grass",
+      "source": "ui_assets/generated_map/origin_wild_grass_unit_02.png",
+      "x": 589,
+      "y": 270,
+      "w": 116,
+      "h": 81,
+      "centerX": 647,
+      "centerY": 311
+    },
+    {
+      "region": "grass",
+      "source": "ui_assets/generated_map/mapgen_wild_grass_01.png",
+      "x": 277,
+      "y": 337,
+      "w": 108,
+      "h": 116,
+      "centerX": 331,
+      "centerY": 395
+    },
+    {
+      "region": "grass",
+      "source": "ui_assets/generated_map/origin_wild_grass_unit_01.png",
+      "x": 435,
+      "y": 324,
+      "w": 111,
+      "h": 116,
+      "centerX": 491,
+      "centerY": 382
+    },
+    {
+      "region": "grass",
+      "source": "ui_assets/generated_map/mapgen_wild_grass_01.png",
+      "x": 710,
+      "y": 367,
+      "w": 80,
+      "h": 86,
+      "centerX": 750,
+      "centerY": 410
+    },
+    {
+      "region": "grass",
+      "source": "ui_assets/generated_map/origin_wild_grass_unit_01.png",
+      "x": 276,
+      "y": 431,
+      "w": 107,
+      "h": 112,
+      "centerX": 330,
+      "centerY": 487
+    },
+    {
+      "region": "grass",
+      "source": "ui_assets/generated_map/mapgen_wild_grass_02.png",
+      "x": 781,
+      "y": 419,
+      "w": 98,
+      "h": 67,
+      "centerX": 830,
+      "centerY": 453
+    },
+    {
+      "region": "grass",
+      "source": "ui_assets/generated_map/origin_wild_grass_unit_02.png",
+      "x": 882,
+      "y": 460,
+      "w": 72,
+      "h": 50,
+      "centerX": 918,
+      "centerY": 485
+    },
+    {
+      "region": "grass",
+      "source": "ui_assets/generated_map/origin_wild_grass_unit_01.png",
+      "x": 311,
+      "y": 485,
+      "w": 81,
+      "h": 84,
+      "centerX": 352,
+      "centerY": 527
+    },
+    {
+      "region": "grass",
+      "source": "ui_assets/generated_map/origin_wild_grass_unit_01.png",
+      "x": 473,
+      "y": 504,
+      "w": 79,
+      "h": 82,
+      "centerX": 513,
+      "centerY": 545
+    },
+    {
+      "region": "grass",
+      "source": "ui_assets/generated_map/origin_wild_grass_unit_02.png",
+      "x": 365,
+      "y": 588,
+      "w": 115,
+      "h": 81,
+      "centerX": 423,
+      "centerY": 629
+    },
+    {
+      "region": "grass",
+      "source": "ui_assets/generated_map/mapgen_wild_grass_01.png",
+      "x": 632,
+      "y": 567,
+      "w": 96,
+      "h": 103,
+      "centerX": 680,
+      "centerY": 619
+    },
+    {
+      "region": "grass",
+      "source": "ui_assets/generated_map/mapgen_wild_grass_01.png",
+      "x": 844,
+      "y": 587,
+      "w": 80,
+      "h": 86,
+      "centerX": 884,
+      "centerY": 630
+    },
+    {
+      "region": "grass",
+      "source": "ui_assets/generated_map/origin_wild_grass_unit_02.png",
+      "x": 431,
+      "y": 646,
+      "w": 114,
+      "h": 80,
+      "centerX": 488,
+      "centerY": 686
+    },
+    {
+      "region": "grass",
+      "source": "ui_assets/generated_map/mapgen_wild_grass_02.png",
+      "x": 623,
+      "y": 669,
+      "w": 98,
+      "h": 67,
+      "centerX": 672,
+      "centerY": 703
+    },
+    {
+      "region": "grass",
+      "source": "ui_assets/generated_map/mapgen_wild_grass_02.png",
+      "x": 740,
+      "y": 647,
+      "w": 112,
+      "h": 76,
+      "centerX": 796,
+      "centerY": 685
+    },
+    {
+      "region": "grass",
+      "source": "ui_assets/generated_map/mapgen_wild_grass_01.png",
+      "x": 842,
+      "y": 615,
+      "w": 86,
+      "h": 92,
+      "centerX": 885,
+      "centerY": 661
+    },
+    {
+      "region": "grass",
+      "source": "ui_assets/generated_map/origin_wild_grass_unit_03.png",
+      "x": 173,
+      "y": 722,
+      "w": 87,
+      "h": 85,
+      "centerX": 217,
+      "centerY": 765
+    },
+    {
+      "region": "grass",
+      "source": "ui_assets/generated_map/origin_wild_grass_unit_01.png",
+      "x": 383,
+      "y": 701,
+      "w": 103,
+      "h": 107,
+      "centerX": 435,
+      "centerY": 755
+    },
+    {
+      "region": "grass",
+      "source": "ui_assets/generated_map/origin_wild_grass_unit_02.png",
+      "x": 547,
+      "y": 738,
+      "w": 97,
+      "h": 68,
+      "centerX": 596,
+      "centerY": 772
+    },
+    {
+      "region": "grass",
+      "source": "ui_assets/generated_map/mapgen_wild_grass_02.png",
+      "x": 602,
+      "y": 738,
+      "w": 93,
+      "h": 63,
+      "centerX": 649,
+      "centerY": 770
+    },
+    {
+      "region": "grass",
+      "source": "ui_assets/generated_map/origin_wild_grass_unit_02.png",
+      "x": 161,
+      "y": 774,
+      "w": 107,
+      "h": 75,
+      "centerX": 215,
+      "centerY": 812
+    },
+    {
+      "region": "grass",
+      "source": "ui_assets/generated_map/origin_wild_grass_unit_01.png",
+      "x": 544,
+      "y": 768,
+      "w": 107,
+      "h": 112,
+      "centerX": 598,
+      "centerY": 824
+    },
+    {
+      "region": "grass",
+      "source": "ui_assets/generated_map/origin_wild_grass_unit_02.png",
+      "x": 161,
+      "y": 860,
+      "w": 70,
+      "h": 49,
+      "centerX": 196,
+      "centerY": 885
+    },
+    {
+      "region": "grass",
+      "source": "ui_assets/generated_map/mapgen_wild_grass_02.png",
+      "x": 314,
+      "y": 862,
+      "w": 105,
+      "h": 71,
+      "centerX": 367,
+      "centerY": 898
+    },
+    {
+      "region": "grass",
+      "source": "ui_assets/generated_map/origin_wild_grass_unit_02.png",
+      "x": 723,
+      "y": 859,
+      "w": 78,
+      "h": 55,
+      "centerX": 762,
+      "centerY": 887
+    },
+    {
+      "region": "grass",
+      "source": "ui_assets/generated_map/origin_wild_grass_unit_02.png",
+      "x": 233,
+      "y": 949,
+      "w": 92,
+      "h": 64,
+      "centerX": 279,
+      "centerY": 981
+    },
+    {
+      "region": "grass",
+      "source": "ui_assets/generated_map/mapgen_wild_grass_01.png",
+      "x": 222,
+      "y": 960,
+      "w": 98,
+      "h": 105,
+      "centerX": 271,
+      "centerY": 1013
+    },
+    {
+      "region": "grass",
+      "source": "ui_assets/generated_map/origin_wild_grass_unit_02.png",
+      "x": 309,
+      "y": 1073,
+      "w": 79,
+      "h": 55,
+      "centerX": 349,
+      "centerY": 1101
+    },
+    {
+      "region": "grass",
+      "source": "ui_assets/generated_map/origin_wild_grass_unit_02.png",
+      "x": 475,
+      "y": 1063,
+      "w": 105,
+      "h": 74,
+      "centerX": 528,
+      "centerY": 1100
+    },
+    {
+      "region": "grass",
+      "source": "ui_assets/generated_map/origin_wild_grass_unit_03.png",
+      "x": 607,
+      "y": 1042,
+      "w": 75,
+      "h": 73,
+      "centerX": 645,
+      "centerY": 1079
+    },
+    {
+      "region": "grass",
+      "source": "ui_assets/generated_map/mapgen_wild_grass_02.png",
+      "x": 671,
+      "y": 1043,
+      "w": 104,
+      "h": 71,
+      "centerX": 723,
+      "centerY": 1079
+    },
+    {
+      "region": "grass",
+      "source": "ui_assets/generated_map/origin_wild_grass_unit_02.png",
+      "x": 563,
+      "y": 1147,
+      "w": 82,
+      "h": 57,
+      "centerX": 604,
+      "centerY": 1176
+    },
+    {
+      "region": "grass",
+      "source": "ui_assets/generated_map/mapgen_wild_grass_02.png",
+      "x": 709,
+      "y": 1137,
+      "w": 102,
+      "h": 69,
+      "centerX": 760,
+      "centerY": 1172
+    },
+    {
+      "region": "grass",
+      "source": "ui_assets/generated_map/origin_wild_grass_unit_03.png",
+      "x": 245,
+      "y": 1224,
+      "w": 70,
+      "h": 68,
+      "centerX": 280,
+      "centerY": 1258
+    },
+    {
+      "region": "grass",
+      "source": "ui_assets/generated_map/mapgen_wild_grass_01.png",
+      "x": 718,
+      "y": 1190,
+      "w": 81,
+      "h": 87,
+      "centerX": 759,
+      "centerY": 1234
+    },
+    {
+      "region": "grass",
+      "source": "ui_assets/generated_map/origin_wild_grass_unit_03.png",
+      "x": 8,
+      "y": 1274,
+      "w": 78,
+      "h": 76,
+      "centerX": 47,
+      "centerY": 1312
+    },
+    {
+      "region": "grass",
+      "source": "ui_assets/generated_map/origin_wild_grass_unit_01.png",
+      "x": 462,
+      "y": 1273,
+      "w": 92,
+      "h": 96,
+      "centerX": 508,
+      "centerY": 1321
+    },
+    {
+      "region": "grass",
+      "source": "ui_assets/generated_map/mapgen_wild_grass_02.png",
+      "x": 709,
+      "y": 1264,
+      "w": 76,
+      "h": 52,
+      "centerX": 747,
+      "centerY": 1290
+    },
+    {
+      "region": "grass",
+      "source": "ui_assets/generated_map/mapgen_wild_grass_02.png",
+      "x": 298,
+      "y": 1354,
+      "w": 100,
+      "h": 68,
+      "centerX": 348,
+      "centerY": 1388
+    },
+    {
+      "region": "grass",
+      "source": "ui_assets/generated_map/mapgen_wild_grass_02.png",
+      "x": 770,
+      "y": 1334,
+      "w": 81,
+      "h": 55,
+      "centerX": 811,
+      "centerY": 1362
+    },
+    {
+      "region": "grass",
+      "source": "ui_assets/generated_map/origin_wild_grass_unit_01.png",
+      "x": 845,
+      "y": 1332,
+      "w": 115,
+      "h": 120,
+      "centerX": 903,
+      "centerY": 1392
+    },
+    {
+      "region": "grass",
+      "source": "ui_assets/generated_map/origin_wild_grass_unit_01.png",
+      "x": 312,
+      "y": 1414,
+      "w": 74,
+      "h": 77,
+      "centerX": 349,
+      "centerY": 1453
+    },
+    {
+      "region": "grass",
+      "source": "ui_assets/generated_map/origin_wild_grass_unit_03.png",
+      "x": 772,
+      "y": 1378,
+      "w": 112,
+      "h": 110,
+      "centerX": 828,
+      "centerY": 1433
+    },
+    {
+      "region": "grass",
+      "source": "ui_assets/generated_map/mapgen_wild_grass_01.png",
+      "x": 454,
+      "y": 1494,
+      "w": 75,
+      "h": 80,
+      "centerX": 492,
+      "centerY": 1534
+    },
+    {
+      "region": "grass",
+      "source": "ui_assets/generated_map/origin_wild_grass_unit_02.png",
+      "x": 696,
+      "y": 1470,
+      "w": 94,
+      "h": 66,
+      "centerX": 743,
+      "centerY": 1503
+    },
+    {
+      "region": "grass",
+      "source": "ui_assets/generated_map/mapgen_wild_grass_01.png",
+      "x": 518,
+      "y": 1513,
+      "w": 112,
+      "h": 120,
+      "centerX": 574,
+      "centerY": 1573
+    },
+    {
+      "region": "water",
+      "source": "ui_assets/generated_map/origin_pond_large_01.png",
+      "x": 537,
+      "y": 311,
+      "w": 254,
+      "h": 177,
+      "centerX": 664,
+      "centerY": 400
+    },
+    {
+      "region": "water",
+      "source": "ui_assets/generated_map/origin_pond_small_01.png",
+      "x": 508,
+      "y": 417,
+      "w": 286,
+      "h": 288,
+      "centerX": 651,
+      "centerY": 561
+    },
+    {
+      "region": "water",
+      "source": "ui_assets/generated_map/origin_pond_round_01.png",
+      "x": 351,
+      "y": 844,
+      "w": 276,
+      "h": 250,
+      "centerX": 489,
+      "centerY": 969
+    },
+    {
+      "region": "water",
+      "source": "ui_assets/generated_map/origin_pond_large_01.png",
+      "x": 524,
+      "y": 931,
+      "w": 243,
+      "h": 169,
+      "centerX": 646,
+      "centerY": 1016
+    },
+    {
+      "region": "water",
+      "source": "ui_assets/generated_map/origin_pond_large_01.png",
+      "x": 526,
+      "y": 1333,
+      "w": 259,
+      "h": 180,
+      "centerX": 656,
+      "centerY": 1423
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_corner_l_01.png",
+      "x": 54,
+      "y": -8,
+      "w": 73,
+      "h": 95,
+      "centerX": 91,
+      "centerY": 39
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_corner_l_02.png",
+      "x": 85,
+      "y": -21,
+      "w": 62,
+      "h": 88,
+      "centerX": 116,
+      "centerY": 23
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_horizontal_long_02.png",
+      "x": 127,
+      "y": 24,
+      "w": 72,
+      "h": 28,
+      "centerX": 163,
+      "centerY": 38
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_horizontal_short_01.png",
+      "x": 368,
+      "y": 13,
+      "w": 99,
+      "h": 46,
+      "centerX": 418,
+      "centerY": 36
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_horizontal_short_01.png",
+      "x": 422,
+      "y": 19,
+      "w": 70,
+      "h": 33,
+      "centerX": 457,
+      "centerY": 36
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_corner_l_01.png",
+      "x": 472,
+      "y": 2,
+      "w": 63,
+      "h": 82,
+      "centerX": 504,
+      "centerY": 43
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_vertical_short_01.png",
+      "x": 9,
+      "y": 12,
+      "w": 51,
+      "h": 127,
+      "centerX": 35,
+      "centerY": 76
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_corner_l_02.png",
+      "x": 49,
+      "y": 22,
+      "w": 72,
+      "h": 102,
+      "centerX": 85,
+      "centerY": 73
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/mapgen_fence_h_01.png",
+      "x": 67,
+      "y": 54,
+      "w": 98,
+      "h": 51,
+      "centerX": 116,
+      "centerY": 80
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_broken_row_01.png",
+      "x": 374,
+      "y": 51,
+      "w": 85,
+      "h": 60,
+      "centerX": 417,
+      "centerY": 81
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_horizontal_short_01.png",
+      "x": 406,
+      "y": 59,
+      "w": 90,
+      "h": 42,
+      "centerX": 451,
+      "centerY": 80
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_horizontal_long_02.png",
+      "x": 446,
+      "y": 51,
+      "w": 91,
+      "h": 36,
+      "centerX": 492,
+      "centerY": 69
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_vertical_long_01.png",
+      "x": 517,
+      "y": 16,
+      "w": 40,
+      "h": 120,
+      "centerX": 537,
+      "centerY": 76
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_vertical_short_01.png",
+      "x": 19,
+      "y": 54,
+      "w": 49,
+      "h": 122,
+      "centerX": 44,
+      "centerY": 115
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_corner_l_01.png",
+      "x": 59,
+      "y": 77,
+      "w": 65,
+      "h": 85,
+      "centerX": 92,
+      "centerY": 120
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_bottom_long_01.png",
+      "x": 72,
+      "y": 96,
+      "w": 85,
+      "h": 31,
+      "centerX": 115,
+      "centerY": 112
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_corner_l_02.png",
+      "x": 467,
+      "y": 60,
+      "w": 66,
+      "h": 94,
+      "centerX": 500,
+      "centerY": 107
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_vertical_short_01.png",
+      "x": 26,
+      "y": 96,
+      "w": 42,
+      "h": 105,
+      "centerX": 47,
+      "centerY": 149
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/mapgen_fence_v_01.png",
+      "x": 45,
+      "y": 110,
+      "w": 64,
+      "h": 90,
+      "centerX": 77,
+      "centerY": 155
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/mapgen_fence_h_01.png",
+      "x": 535,
+      "y": 135,
+      "w": 97,
+      "h": 51,
+      "centerX": 584,
+      "centerY": 161
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_vertical_long_02.png",
+      "x": 9,
+      "y": 98,
+      "w": 54,
+      "h": 177,
+      "centerX": 36,
+      "centerY": 187
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_corner_l_02.png",
+      "x": 555,
+      "y": 143,
+      "w": 68,
+      "h": 96,
+      "centerX": 589,
+      "centerY": 191
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/mapgen_fence_v_01.png",
+      "x": 5,
+      "y": 192,
+      "w": 68,
+      "h": 96,
+      "centerX": 39,
+      "centerY": 240
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_corner_l_02.png",
+      "x": 216,
+      "y": 174,
+      "w": 73,
+      "h": 104,
+      "centerX": 253,
+      "centerY": 226
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_vertical_long_02.png",
+      "x": 644,
+      "y": 137,
+      "w": 57,
+      "h": 187,
+      "centerX": 673,
+      "centerY": 231
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_corner_l_01.png",
+      "x": 678,
+      "y": 186,
+      "w": 62,
+      "h": 81,
+      "centerX": 709,
+      "centerY": 227
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_vertical_long_01.png",
+      "x": 13,
+      "y": 163,
+      "w": 69,
+      "h": 207,
+      "centerX": 48,
+      "centerY": 267
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_broken_row_01.png",
+      "x": 75,
+      "y": 248,
+      "w": 99,
+      "h": 70,
+      "centerX": 125,
+      "centerY": 283
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_corner_l_01.png",
+      "x": 216,
+      "y": 224,
+      "w": 64,
+      "h": 83,
+      "centerX": 248,
+      "centerY": 266
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_vertical_short_01.png",
+      "x": 646,
+      "y": 221,
+      "w": 46,
+      "h": 115,
+      "centerX": 669,
+      "centerY": 279
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_vertical_short_01.png",
+      "x": 848,
+      "y": 193,
+      "w": 61,
+      "h": 152,
+      "centerX": 879,
+      "centerY": 269
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_vertical_long_01.png",
+      "x": 897,
+      "y": 193,
+      "w": 49,
+      "h": 147,
+      "centerX": 922,
+      "centerY": 267
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_vertical_short_01.png",
+      "x": 18,
+      "y": 238,
+      "w": 55,
+      "h": 137,
+      "centerX": 46,
+      "centerY": 307
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_bottom_long_01.png",
+      "x": 42,
+      "y": 296,
+      "w": 97,
+      "h": 36,
+      "centerX": 91,
+      "centerY": 314
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_corner_l_01.png",
+      "x": 89,
+      "y": 281,
+      "w": 64,
+      "h": 83,
+      "centerX": 121,
+      "centerY": 323
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_horizontal_long_01.png",
+      "x": 790,
+      "y": 302,
+      "w": 95,
+      "h": 36,
+      "centerX": 838,
+      "centerY": 320
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_corner_l_01.png",
+      "x": 836,
+      "y": 271,
+      "w": 75,
+      "h": 98,
+      "centerX": 874,
+      "centerY": 320
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_vertical_short_01.png",
+      "x": 886,
+      "y": 232,
+      "w": 62,
+      "h": 155,
+      "centerX": 917,
+      "centerY": 310
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_vertical_short_01.png",
+      "x": 11,
+      "y": 284,
+      "w": 55,
+      "h": 137,
+      "centerX": 39,
+      "centerY": 353
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_bottom_long_01.png",
+      "x": 45,
+      "y": 338,
+      "w": 75,
+      "h": 27,
+      "centerX": 83,
+      "centerY": 352
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_corner_l_01.png",
+      "x": 91,
+      "y": 305,
+      "w": 86,
+      "h": 112,
+      "centerX": 134,
+      "centerY": 361
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_horizontal_short_01.png",
+      "x": 115,
+      "y": 322,
+      "w": 99,
+      "h": 46,
+      "centerX": 165,
+      "centerY": 345
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_corner_l_01.png",
+      "x": 181,
+      "y": 299,
+      "w": 69,
+      "h": 90,
+      "centerX": 216,
+      "centerY": 344
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_corner_l_01.png",
+      "x": 217,
+      "y": 313,
+      "w": 73,
+      "h": 95,
+      "centerX": 254,
+      "centerY": 361
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_vertical_long_02.png",
+      "x": 800,
+      "y": 249,
+      "w": 58,
+      "h": 190,
+      "centerX": 829,
+      "centerY": 344
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_horizontal_short_01.png",
+      "x": 841,
+      "y": 331,
+      "w": 64,
+      "h": 30,
+      "centerX": 873,
+      "centerY": 346
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_corner_l_02.png",
+      "x": 883,
+      "y": 285,
+      "w": 88,
+      "h": 125,
+      "centerX": 927,
+      "centerY": 348
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_vertical_long_01.png",
+      "x": -4,
+      "y": 286,
+      "w": 68,
+      "h": 204,
+      "centerX": 30,
+      "centerY": 388
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_horizontal_long_01.png",
+      "x": 52,
+      "y": 387,
+      "w": 66,
+      "h": 25,
+      "centerX": 85,
+      "centerY": 400
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/mapgen_fence_h_01.png",
+      "x": 86,
+      "y": 383,
+      "w": 67,
+      "h": 35,
+      "centerX": 120,
+      "centerY": 401
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_horizontal_long_01.png",
+      "x": 132,
+      "y": 388,
+      "w": 76,
+      "h": 29,
+      "centerX": 170,
+      "centerY": 403
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_horizontal_short_01.png",
+      "x": 171,
+      "y": 384,
+      "w": 76,
+      "h": 36,
+      "centerX": 209,
+      "centerY": 402
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_corner_l_02.png",
+      "x": 217,
+      "y": 341,
+      "w": 77,
+      "h": 109,
+      "centerX": 256,
+      "centerY": 396
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/mapgen_fence_v_01.png",
+      "x": 899,
+      "y": 356,
+      "w": 54,
+      "h": 76,
+      "centerX": 926,
+      "centerY": 394
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_vertical_long_02.png",
+      "x": 11,
+      "y": 346,
+      "w": 57,
+      "h": 187,
+      "centerX": 40,
+      "centerY": 440
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_horizontal_long_02.png",
+      "x": 55,
+      "y": 420,
+      "w": 74,
+      "h": 29,
+      "centerX": 92,
+      "centerY": 435
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_horizontal_long_01.png",
+      "x": 80,
+      "y": 409,
+      "w": 76,
+      "h": 29,
+      "centerX": 118,
+      "centerY": 424
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_bottom_long_01.png",
+      "x": 107,
+      "y": 415,
+      "w": 101,
+      "h": 37,
+      "centerX": 158,
+      "centerY": 434
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_horizontal_long_02.png",
+      "x": 159,
+      "y": 407,
+      "w": 101,
+      "h": 40,
+      "centerX": 210,
+      "centerY": 427
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/mapgen_fence_v_01.png",
+      "x": 375,
+      "y": 382,
+      "w": 67,
+      "h": 94,
+      "centerX": 409,
+      "centerY": 429
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_corner_l_01.png",
+      "x": 419,
+      "y": 389,
+      "w": 61,
+      "h": 79,
+      "centerX": 450,
+      "centerY": 429
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_corner_l_02.png",
+      "x": 1,
+      "y": 406,
+      "w": 82,
+      "h": 116,
+      "centerX": 42,
+      "centerY": 464
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_broken_row_01.png",
+      "x": 42,
+      "y": 433,
+      "w": 84,
+      "h": 60,
+      "centerX": 84,
+      "centerY": 463
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_horizontal_long_02.png",
+      "x": 93,
+      "y": 461,
+      "w": 79,
+      "h": 31,
+      "centerX": 133,
+      "centerY": 477
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_corner_l_02.png",
+      "x": 140,
+      "y": 421,
+      "w": 63,
+      "h": 89,
+      "centerX": 172,
+      "centerY": 466
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_vertical_long_02.png",
+      "x": 394,
+      "y": 390,
+      "w": 56,
+      "h": 184,
+      "centerX": 422,
+      "centerY": 482
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_vertical_long_02.png",
+      "x": 763,
+      "y": 362,
+      "w": 67,
+      "h": 220,
+      "centerX": 797,
+      "centerY": 472
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_vertical_long_01.png",
+      "x": 14,
+      "y": 439,
+      "w": 46,
+      "h": 138,
+      "centerX": 37,
+      "centerY": 508
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_horizontal_long_01.png",
+      "x": 35,
+      "y": 497,
+      "w": 74,
+      "h": 28,
+      "centerX": 72,
+      "centerY": 511
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_horizontal_long_01.png",
+      "x": 84,
+      "y": 507,
+      "w": 70,
+      "h": 26,
+      "centerX": 119,
+      "centerY": 520
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_corner_l_01.png",
+      "x": 137,
+      "y": 477,
+      "w": 65,
+      "h": 85,
+      "centerX": 170,
+      "centerY": 520
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_horizontal_short_01.png",
+      "x": 758,
+      "y": 508,
+      "w": 64,
+      "h": 30,
+      "centerX": 790,
+      "centerY": 523
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_horizontal_long_02.png",
+      "x": 889,
+      "y": 498,
+      "w": 71,
+      "h": 28,
+      "centerX": 925,
+      "centerY": 512
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_vertical_short_01.png",
+      "x": 13,
+      "y": 494,
+      "w": 48,
+      "h": 120,
+      "centerX": 37,
+      "centerY": 554
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_vertical_short_01.png",
+      "x": 59,
+      "y": 498,
+      "w": 47,
+      "h": 117,
+      "centerX": 83,
+      "centerY": 557
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_vertical_short_01.png",
+      "x": 267,
+      "y": 497,
+      "w": 47,
+      "h": 117,
+      "centerX": 291,
+      "centerY": 556
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_vertical_long_01.png",
+      "x": 892,
+      "y": 468,
+      "w": 60,
+      "h": 180,
+      "centerX": 922,
+      "centerY": 558
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_corner_l_02.png",
+      "x": -7,
+      "y": 538,
+      "w": 81,
+      "h": 115,
+      "centerX": 33,
+      "centerY": 596
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_corner_l_02.png",
+      "x": 31,
+      "y": 530,
+      "w": 84,
+      "h": 119,
+      "centerX": 73,
+      "centerY": 590
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_broken_row_01.png",
+      "x": 246,
+      "y": 557,
+      "w": 86,
+      "h": 61,
+      "centerX": 289,
+      "centerY": 588
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_corner_l_01.png",
+      "x": 537,
+      "y": 536,
+      "w": 79,
+      "h": 103,
+      "centerX": 577,
+      "centerY": 588
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_vertical_long_02.png",
+      "x": 16,
+      "y": 540,
+      "w": 54,
+      "h": 177,
+      "centerX": 43,
+      "centerY": 629
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_vertical_short_01.png",
+      "x": 124,
+      "y": 544,
+      "w": 63,
+      "h": 157,
+      "centerX": 156,
+      "centerY": 623
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_corner_l_02.png",
+      "x": 160,
+      "y": 575,
+      "w": 88,
+      "h": 125,
+      "centerX": 204,
+      "centerY": 638
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_horizontal_long_02.png",
+      "x": 217,
+      "y": 614,
+      "w": 59,
+      "h": 23,
+      "centerX": 247,
+      "centerY": 626
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_bottom_long_01.png",
+      "x": 325,
+      "y": 624,
+      "w": 100,
+      "h": 37,
+      "centerX": 375,
+      "centerY": 643
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_corner_l_02.png",
+      "x": 538,
+      "y": 567,
+      "w": 81,
+      "h": 115,
+      "centerX": 579,
+      "centerY": 625
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_horizontal_long_02.png",
+      "x": 70,
+      "y": 654,
+      "w": 103,
+      "h": 41,
+      "centerX": 122,
+      "centerY": 675
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_bottom_long_01.png",
+      "x": 115,
+      "y": 651,
+      "w": 102,
+      "h": 37,
+      "centerX": 166,
+      "centerY": 670
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_vertical_long_02.png",
+      "x": 185,
+      "y": 592,
+      "w": 47,
+      "h": 154,
+      "centerX": 209,
+      "centerY": 669
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_vertical_long_02.png",
+      "x": 357,
+      "y": 610,
+      "w": 38,
+      "h": 124,
+      "centerX": 376,
+      "centerY": 672
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_vertical_long_02.png",
+      "x": 388,
+      "y": 589,
+      "w": 45,
+      "h": 147,
+      "centerX": 411,
+      "centerY": 663
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_corner_l_01.png",
+      "x": 89,
+      "y": 657,
+      "w": 81,
+      "h": 106,
+      "centerX": 130,
+      "centerY": 710
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_horizontal_long_01.png",
+      "x": 114,
+      "y": 685,
+      "w": 95,
+      "h": 36,
+      "centerX": 162,
+      "centerY": 703
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_corner_l_02.png",
+      "x": 172,
+      "y": 655,
+      "w": 67,
+      "h": 95,
+      "centerX": 206,
+      "centerY": 703
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_vertical_long_02.png",
+      "x": 392,
+      "y": 595,
+      "w": 67,
+      "h": 220,
+      "centerX": 426,
+      "centerY": 705
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_corner_l_01.png",
+      "x": 80,
+      "y": 699,
+      "w": 71,
+      "h": 93,
+      "centerX": 116,
+      "centerY": 746
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/mapgen_fence_v_01.png",
+      "x": 442,
+      "y": 727,
+      "w": 51,
+      "h": 72,
+      "centerX": 468,
+      "centerY": 763
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/mapgen_fence_h_01.png",
+      "x": 452,
+      "y": 740,
+      "w": 85,
+      "h": 45,
+      "centerX": 495,
+      "centerY": 763
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_horizontal_long_01.png",
+      "x": 745,
+      "y": 735,
+      "w": 96,
+      "h": 36,
+      "centerX": 793,
+      "centerY": 753
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_horizontal_short_01.png",
+      "x": 797,
+      "y": 728,
+      "w": 94,
+      "h": 44,
+      "centerX": 844,
+      "centerY": 750
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_horizontal_long_02.png",
+      "x": 844,
+      "y": 733,
+      "w": 76,
+      "h": 30,
+      "centerX": 882,
+      "centerY": 748
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_vertical_short_01.png",
+      "x": 899,
+      "y": 693,
+      "w": 49,
+      "h": 122,
+      "centerX": 924,
+      "centerY": 754
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/mapgen_fence_v_01.png",
+      "x": 428,
+      "y": 743,
+      "w": 60,
+      "h": 85,
+      "centerX": 458,
+      "centerY": 786
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_corner_l_02.png",
+      "x": 622,
+      "y": 720,
+      "w": 88,
+      "h": 125,
+      "centerX": 666,
+      "centerY": 783
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_vertical_long_01.png",
+      "x": 815,
+      "y": 723,
+      "w": 52,
+      "h": 156,
+      "centerX": 841,
+      "centerY": 801
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_corner_l_02.png",
+      "x": 826,
+      "y": 730,
+      "w": 88,
+      "h": 125,
+      "centerX": 870,
+      "centerY": 793
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_vertical_long_01.png",
+      "x": 890,
+      "y": 730,
+      "w": 48,
+      "h": 144,
+      "centerX": 914,
+      "centerY": 802
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_horizontal_long_01.png",
+      "x": 625,
+      "y": 824,
+      "w": 85,
+      "h": 32,
+      "centerX": 668,
+      "centerY": 840
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/mapgen_fence_h_01.png",
+      "x": 786,
+      "y": 818,
+      "w": 87,
+      "h": 46,
+      "centerX": 830,
+      "centerY": 841
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_vertical_short_01.png",
+      "x": 840,
+      "y": 748,
+      "w": 65,
+      "h": 162,
+      "centerX": 873,
+      "centerY": 829
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_corner_l_02.png",
+      "x": 884,
+      "y": 766,
+      "w": 88,
+      "h": 125,
+      "centerX": 928,
+      "centerY": 829
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_corner_l_02.png",
+      "x": -7,
+      "y": 825,
+      "w": 82,
+      "h": 116,
+      "centerX": 34,
+      "centerY": 883
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_corner_l_01.png",
+      "x": 35,
+      "y": 815,
+      "w": 75,
+      "h": 98,
+      "centerX": 73,
+      "centerY": 864
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_broken_row_01.png",
+      "x": 797,
+      "y": 841,
+      "w": 63,
+      "h": 45,
+      "centerX": 829,
+      "centerY": 864
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_broken_row_01.png",
+      "x": 840,
+      "y": 861,
+      "w": 62,
+      "h": 44,
+      "centerX": 871,
+      "centerY": 883
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_corner_l_01.png",
+      "x": 889,
+      "y": 817,
+      "w": 83,
+      "h": 108,
+      "centerX": 931,
+      "centerY": 871
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_vertical_short_01.png",
+      "x": 19,
+      "y": 846,
+      "w": 56,
+      "h": 140,
+      "centerX": 47,
+      "centerY": 916
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/mapgen_fence_h_01.png",
+      "x": 824,
+      "y": 895,
+      "w": 100,
+      "h": 52,
+      "centerX": 874,
+      "centerY": 921
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_vertical_short_01.png",
+      "x": 894,
+      "y": 852,
+      "w": 48,
+      "h": 120,
+      "centerX": 918,
+      "centerY": 912
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/mapgen_fence_v_01.png",
+      "x": 9,
+      "y": 923,
+      "w": 56,
+      "h": 79,
+      "centerX": 37,
+      "centerY": 963
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_vertical_long_01.png",
+      "x": 681,
+      "y": 876,
+      "w": 51,
+      "h": 153,
+      "centerX": 707,
+      "centerY": 953
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_corner_l_02.png",
+      "x": 20,
+      "y": 959,
+      "w": 58,
+      "h": 82,
+      "centerX": 49,
+      "centerY": 1000
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/mapgen_fence_v_01.png",
+      "x": 45,
+      "y": 943,
+      "w": 61,
+      "h": 86,
+      "centerX": 76,
+      "centerY": 986
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_vertical_long_02.png",
+      "x": 348,
+      "y": 908,
+      "w": 50,
+      "h": 164,
+      "centerX": 373,
+      "centerY": 990
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_vertical_short_01.png",
+      "x": 380,
+      "y": 917,
+      "w": 69,
+      "h": 172,
+      "centerX": 415,
+      "centerY": 1003
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_vertical_short_01.png",
+      "x": 687,
+      "y": 925,
+      "w": 53,
+      "h": 132,
+      "centerX": 714,
+      "centerY": 991
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_broken_row_01.png",
+      "x": 716,
+      "y": 969,
+      "w": 81,
+      "h": 57,
+      "centerX": 757,
+      "centerY": 998
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_vertical_long_02.png",
+      "x": 4,
+      "y": 936,
+      "w": 65,
+      "h": 213,
+      "centerX": 37,
+      "centerY": 1043
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_corner_l_02.png",
+      "x": 54,
+      "y": 980,
+      "w": 74,
+      "h": 105,
+      "centerX": 91,
+      "centerY": 1033
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_broken_row_01.png",
+      "x": 244,
+      "y": 995,
+      "w": 95,
+      "h": 67,
+      "centerX": 292,
+      "centerY": 1029
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_bottom_long_01.png",
+      "x": 802,
+      "y": 1012,
+      "w": 73,
+      "h": 27,
+      "centerX": 839,
+      "centerY": 1026
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/mapgen_fence_h_01.png",
+      "x": 849,
+      "y": 1005,
+      "w": 71,
+      "h": 37,
+      "centerX": 885,
+      "centerY": 1024
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_vertical_long_02.png",
+      "x": 906,
+      "y": 957,
+      "w": 50,
+      "h": 164,
+      "centerX": 931,
+      "centerY": 1039
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/mapgen_fence_v_01.png",
+      "x": 25,
+      "y": 1045,
+      "w": 41,
+      "h": 58,
+      "centerX": 46,
+      "centerY": 1074
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/mapgen_fence_v_01.png",
+      "x": 184,
+      "y": 1025,
+      "w": 65,
+      "h": 92,
+      "centerX": 217,
+      "centerY": 1071
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/mapgen_fence_v_01.png",
+      "x": 571,
+      "y": 1042,
+      "w": 40,
+      "h": 56,
+      "centerX": 591,
+      "centerY": 1070
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_corner_l_01.png",
+      "x": 803,
+      "y": 1010,
+      "w": 81,
+      "h": 106,
+      "centerX": 844,
+      "centerY": 1063
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_horizontal_long_01.png",
+      "x": 859,
+      "y": 1071,
+      "w": 61,
+      "h": 23,
+      "centerX": 890,
+      "centerY": 1083
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_vertical_long_02.png",
+      "x": 895,
+      "y": 982,
+      "w": 60,
+      "h": 197,
+      "centerX": 925,
+      "centerY": 1081
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_vertical_long_02.png",
+      "x": 3,
+      "y": 1016,
+      "w": 58,
+      "h": 190,
+      "centerX": 32,
+      "centerY": 1111
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_corner_l_02.png",
+      "x": 183,
+      "y": 1065,
+      "w": 60,
+      "h": 85,
+      "centerX": 213,
+      "centerY": 1108
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/mapgen_fence_v_01.png",
+      "x": 222,
+      "y": 1079,
+      "w": 42,
+      "h": 59,
+      "centerX": 243,
+      "centerY": 1109
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_corner_l_01.png",
+      "x": 559,
+      "y": 1063,
+      "w": 71,
+      "h": 93,
+      "centerX": 595,
+      "centerY": 1110
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_vertical_long_01.png",
+      "x": 822,
+      "y": 1056,
+      "w": 42,
+      "h": 126,
+      "centerX": 843,
+      "centerY": 1119
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_horizontal_long_02.png",
+      "x": 846,
+      "y": 1109,
+      "w": 68,
+      "h": 27,
+      "centerX": 880,
+      "centerY": 1123
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/mapgen_fence_v_01.png",
+      "x": 883,
+      "y": 1071,
+      "w": 61,
+      "h": 86,
+      "centerX": 914,
+      "centerY": 1114
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_vertical_short_01.png",
+      "x": 11,
+      "y": 1080,
+      "w": 56,
+      "h": 140,
+      "centerX": 39,
+      "centerY": 1150
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/mapgen_fence_v_01.png",
+      "x": 233,
+      "y": 1116,
+      "w": 43,
+      "h": 60,
+      "centerX": 255,
+      "centerY": 1146
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_vertical_short_01.png",
+      "x": 806,
+      "y": 1076,
+      "w": 68,
+      "h": 170,
+      "centerX": 840,
+      "centerY": 1161
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_horizontal_long_02.png",
+      "x": 839,
+      "y": 1140,
+      "w": 72,
+      "h": 28,
+      "centerX": 875,
+      "centerY": 1154
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_corner_l_01.png",
+      "x": 893,
+      "y": 1108,
+      "w": 72,
+      "h": 94,
+      "centerX": 929,
+      "centerY": 1155
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_corner_l_02.png",
+      "x": 11,
+      "y": 1145,
+      "w": 74,
+      "h": 105,
+      "centerX": 48,
+      "centerY": 1198
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_horizontal_short_01.png",
+      "x": 41,
+      "y": 1183,
+      "w": 72,
+      "h": 34,
+      "centerX": 77,
+      "centerY": 1200
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/mapgen_fence_v_01.png",
+      "x": 810,
+      "y": 1154,
+      "w": 65,
+      "h": 92,
+      "centerX": 843,
+      "centerY": 1200
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_bottom_long_01.png",
+      "x": 832,
+      "y": 1177,
+      "w": 77,
+      "h": 28,
+      "centerX": 871,
+      "centerY": 1191
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_corner_l_02.png",
+      "x": 884,
+      "y": 1146,
+      "w": 78,
+      "h": 111,
+      "centerX": 923,
+      "centerY": 1202
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_corner_l_01.png",
+      "x": 1,
+      "y": 1202,
+      "w": 63,
+      "h": 82,
+      "centerX": 33,
+      "centerY": 1243
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/mapgen_fence_v_01.png",
+      "x": 698,
+      "y": 1204,
+      "w": 45,
+      "h": 63,
+      "centerX": 721,
+      "centerY": 1236
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_bottom_long_01.png",
+      "x": 836,
+      "y": 1229,
+      "w": 72,
+      "h": 26,
+      "centerX": 872,
+      "centerY": 1242
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_corner_l_01.png",
+      "x": 875,
+      "y": 1192,
+      "w": 76,
+      "h": 99,
+      "centerX": 913,
+      "centerY": 1242
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_vertical_short_01.png",
+      "x": 15,
+      "y": 1217,
+      "w": 39,
+      "h": 97,
+      "centerX": 35,
+      "centerY": 1266
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_corner_l_02.png",
+      "x": 132,
+      "y": 1219,
+      "w": 75,
+      "h": 106,
+      "centerX": 170,
+      "centerY": 1272
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_corner_l_02.png",
+      "x": 584,
+      "y": 1205,
+      "w": 87,
+      "h": 123,
+      "centerX": 628,
+      "centerY": 1267
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_vertical_long_01.png",
+      "x": 650,
+      "y": 1199,
+      "w": 49,
+      "h": 147,
+      "centerX": 675,
+      "centerY": 1273
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_corner_l_02.png",
+      "x": 880,
+      "y": 1203,
+      "w": 86,
+      "h": 122,
+      "centerX": 923,
+      "centerY": 1264
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_corner_l_02.png",
+      "x": 87,
+      "y": 1250,
+      "w": 77,
+      "h": 109,
+      "centerX": 126,
+      "centerY": 1305
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_corner_l_01.png",
+      "x": 134,
+      "y": 1261,
+      "w": 79,
+      "h": 103,
+      "centerX": 174,
+      "centerY": 1313
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_vertical_long_01.png",
+      "x": 899,
+      "y": 1231,
+      "w": 57,
+      "h": 171,
+      "centerX": 928,
+      "centerY": 1317
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_horizontal_long_02.png",
+      "x": -1,
+      "y": 1371,
+      "w": 81,
+      "h": 32,
+      "centerX": 39,
+      "centerY": 1387
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_corner_l_01.png",
+      "x": 59,
+      "y": 1343,
+      "w": 65,
+      "h": 85,
+      "centerX": 92,
+      "centerY": 1386
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_broken_row_01.png",
+      "x": 90,
+      "y": 1364,
+      "w": 77,
+      "h": 54,
+      "centerX": 129,
+      "centerY": 1391
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_horizontal_long_01.png",
+      "x": 115,
+      "y": 1381,
+      "w": 86,
+      "h": 32,
+      "centerX": 158,
+      "centerY": 1397
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_vertical_long_02.png",
+      "x": 335,
+      "y": 1285,
+      "w": 63,
+      "h": 207,
+      "centerX": 367,
+      "centerY": 1389
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_vertical_long_01.png",
+      "x": 12,
+      "y": 1359,
+      "w": 48,
+      "h": 144,
+      "centerX": 36,
+      "centerY": 1431
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/mapgen_fence_h_01.png",
+      "x": 40,
+      "y": 1411,
+      "w": 66,
+      "h": 34,
+      "centerX": 73,
+      "centerY": 1428
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/mapgen_fence_h_01.png",
+      "x": 94,
+      "y": 1420,
+      "w": 74,
+      "h": 39,
+      "centerX": 131,
+      "centerY": 1440
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_horizontal_long_02.png",
+      "x": 137,
+      "y": 1419,
+      "w": 67,
+      "h": 26,
+      "centerX": 171,
+      "centerY": 1432
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_horizontal_short_01.png",
+      "x": 328,
+      "y": 1411,
+      "w": 81,
+      "h": 38,
+      "centerX": 369,
+      "centerY": 1430
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_vertical_short_01.png",
+      "x": 11,
+      "y": 1396,
+      "w": 66,
+      "h": 165,
+      "centerX": 44,
+      "centerY": 1479
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_vertical_long_02.png",
+      "x": 70,
+      "y": 1405,
+      "w": 40,
+      "h": 131,
+      "centerX": 90,
+      "centerY": 1471
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_vertical_short_01.png",
+      "x": 90,
+      "y": 1404,
+      "w": 56,
+      "h": 140,
+      "centerX": 118,
+      "centerY": 1474
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_vertical_short_01.png",
+      "x": 171,
+      "y": 1404,
+      "w": 63,
+      "h": 157,
+      "centerX": 203,
+      "centerY": 1483
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_horizontal_long_01.png",
+      "x": 223,
+      "y": 1462,
+      "w": 69,
+      "h": 26,
+      "centerX": 258,
+      "centerY": 1475
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_vertical_long_02.png",
+      "x": 2,
+      "y": 1431,
+      "w": 55,
+      "h": 180,
+      "centerX": 30,
+      "centerY": 1521
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/mapgen_fence_h_01.png",
+      "x": 55,
+      "y": 1493,
+      "w": 66,
+      "h": 34,
+      "centerX": 88,
+      "centerY": 1510
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_broken_row_01.png",
+      "x": 75,
+      "y": 1477,
+      "w": 89,
+      "h": 63,
+      "centerX": 120,
+      "centerY": 1509
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_vertical_short_01.png",
+      "x": 151,
+      "y": 1467,
+      "w": 40,
+      "h": 100,
+      "centerX": 171,
+      "centerY": 1517
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_corner_l_01.png",
+      "x": 847,
+      "y": 1471,
+      "w": 80,
+      "h": 104,
+      "centerX": 887,
+      "centerY": 1523
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/mapgen_fence_h_01.png",
+      "x": 862,
+      "y": 1488,
+      "w": 104,
+      "h": 55,
+      "centerX": 914,
+      "centerY": 1516
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/mapgen_fence_v_01.png",
+      "x": 17,
+      "y": 1520,
+      "w": 38,
+      "h": 53,
+      "centerX": 36,
+      "centerY": 1547
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_corner_l_01.png",
+      "x": 368,
+      "y": 1498,
+      "w": 79,
+      "h": 103,
+      "centerX": 408,
+      "centerY": 1550
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_vertical_short_01.png",
+      "x": 844,
+      "y": 1460,
+      "w": 68,
+      "h": 170,
+      "centerX": 878,
+      "centerY": 1545
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_vertical_long_01.png",
+      "x": 884,
+      "y": 1455,
+      "w": 70,
+      "h": 210,
+      "centerX": 919,
+      "centerY": 1560
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_bottom_long_01.png",
+      "x": 340,
+      "y": 1572,
+      "w": 91,
+      "h": 33,
+      "centerX": 386,
+      "centerY": 1589
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/mapgen_fence_v_01.png",
+      "x": 393,
+      "y": 1564,
+      "w": 52,
+      "h": 73,
+      "centerX": 419,
+      "centerY": 1601
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_vertical_long_01.png",
+      "x": 466,
+      "y": 1509,
+      "w": 52,
+      "h": 156,
+      "centerX": 492,
+      "centerY": 1587
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_vertical_long_01.png",
+      "x": 893,
+      "y": 1531,
+      "w": 43,
+      "h": 129,
+      "centerX": 915,
+      "centerY": 1596
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_broken_row_01.png",
+      "x": 332,
+      "y": 1612,
+      "w": 77,
+      "h": 54,
+      "centerX": 371,
+      "centerY": 1639
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/mapgen_fence_v_01.png",
+      "x": 384,
+      "y": 1575,
+      "w": 68,
+      "h": 96,
+      "centerX": 418,
+      "centerY": 1623
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_horizontal_long_01.png",
+      "x": 538,
+      "y": 1623,
+      "w": 97,
+      "h": 37,
+      "centerX": 587,
+      "centerY": 1642
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_broken_row_01.png",
+      "x": 589,
+      "y": 1611,
+      "w": 81,
+      "h": 57,
+      "centerX": 630,
+      "centerY": 1640
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_corner_l_01.png",
+      "x": 816,
+      "y": 1596,
+      "w": 62,
+      "h": 81,
+      "centerX": 847,
+      "centerY": 1637
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_broken_row_01.png",
+      "x": 829,
+      "y": 1603,
+      "w": 88,
+      "h": 62,
+      "centerX": 873,
+      "centerY": 1634
+    },
+    {
+      "region": "fence",
+      "source": "ui_assets/generated_map/origin_fence_corner_l_01.png",
+      "x": 895,
+      "y": 1580,
+      "w": 73,
+      "h": 95,
+      "centerX": 932,
+      "centerY": 1628
+    },
+    {
+      "region": "rock",
+      "source": "ui_assets/generated_map/origin_rock_cluster_02.png",
+      "x": 365,
+      "y": 83,
+      "w": 119,
+      "h": 93,
+      "centerX": 425,
+      "centerY": 130
+    },
+    {
+      "region": "rock",
+      "source": "ui_assets/generated_map/origin_rock_single_01.png",
+      "x": 405,
+      "y": 60,
+      "w": 99,
+      "h": 132,
+      "centerX": 455,
+      "centerY": 126
+    },
+    {
+      "region": "rock",
+      "source": "ui_assets/generated_map/origin_rock_cluster_01.png",
+      "x": 161,
+      "y": 142,
+      "w": 135,
+      "h": 86,
+      "centerX": 229,
+      "centerY": 185
+    },
+    {
+      "region": "rock",
+      "source": "ui_assets/generated_map/mapgen_rock_01.png",
+      "x": 343,
+      "y": 151,
+      "w": 65,
+      "h": 62,
+      "centerX": 376,
+      "centerY": 182
+    },
+    {
+      "region": "rock",
+      "source": "ui_assets/generated_map/origin_rock_cluster_03.png",
+      "x": 378,
+      "y": 147,
+      "w": 96,
+      "h": 74,
+      "centerX": 426,
+      "centerY": 184
+    },
+    {
+      "region": "rock",
+      "source": "ui_assets/generated_map/mapgen_rock_cluster_01.png",
+      "x": 440,
+      "y": 140,
+      "w": 55,
+      "h": 46,
+      "centerX": 468,
+      "centerY": 163
+    },
+    {
+      "region": "rock",
+      "source": "ui_assets/generated_map/origin_rock_single_01.png",
+      "x": 664,
+      "y": 146,
+      "w": 53,
+      "h": 70,
+      "centerX": 691,
+      "centerY": 181
+    },
+    {
+      "region": "rock",
+      "source": "ui_assets/generated_map/origin_rock_cluster_03.png",
+      "x": 204,
+      "y": 177,
+      "w": 64,
+      "h": 49,
+      "centerX": 236,
+      "centerY": 202
+    },
+    {
+      "region": "rock",
+      "source": "ui_assets/generated_map/origin_rock_single_02.png",
+      "x": 726,
+      "y": 185,
+      "w": 46,
+      "h": 46,
+      "centerX": 749,
+      "centerY": 208
+    },
+    {
+      "region": "rock",
+      "source": "ui_assets/generated_map/mapgen_rock_cluster_01.png",
+      "x": 725,
+      "y": 183,
+      "w": 87,
+      "h": 73,
+      "centerX": 769,
+      "centerY": 220
+    },
+    {
+      "region": "rock",
+      "source": "ui_assets/generated_map/origin_rock_cluster_02.png",
+      "x": 276,
+      "y": 429,
+      "w": 61,
+      "h": 48,
+      "centerX": 307,
+      "centerY": 453
+    },
+    {
+      "region": "rock",
+      "source": "ui_assets/generated_map/mapgen_rock_cluster_01.png",
+      "x": 424,
+      "y": 436,
+      "w": 136,
+      "h": 114,
+      "centerX": 492,
+      "centerY": 493
+    },
+    {
+      "region": "rock",
+      "source": "ui_assets/generated_map/mapgen_rock_01.png",
+      "x": 709,
+      "y": 602,
+      "w": 60,
+      "h": 57,
+      "centerX": 739,
+      "centerY": 631
+    },
+    {
+      "region": "rock",
+      "source": "ui_assets/generated_map/mapgen_rock_cluster_01.png",
+      "x": 269,
+      "y": 638,
+      "w": 86,
+      "h": 72,
+      "centerX": 312,
+      "centerY": 674
+    },
+    {
+      "region": "rock",
+      "source": "ui_assets/generated_map/origin_rock_cluster_01.png",
+      "x": 325,
+      "y": 642,
+      "w": 77,
+      "h": 49,
+      "centerX": 364,
+      "centerY": 667
+    },
+    {
+      "region": "rock",
+      "source": "ui_assets/generated_map/origin_rock_single_02.png",
+      "x": 255,
+      "y": 648,
+      "w": 111,
+      "h": 113,
+      "centerX": 311,
+      "centerY": 705
+    },
+    {
+      "region": "rock",
+      "source": "ui_assets/generated_map/origin_rock_cluster_03.png",
+      "x": 834,
+      "y": 696,
+      "w": 64,
+      "h": 49,
+      "centerX": 866,
+      "centerY": 721
+    },
+    {
+      "region": "rock",
+      "source": "ui_assets/generated_map/mapgen_rock_cluster_01.png",
+      "x": 307,
+      "y": 729,
+      "w": 56,
+      "h": 47,
+      "centerX": 335,
+      "centerY": 753
+    },
+    {
+      "region": "rock",
+      "source": "ui_assets/generated_map/origin_rock_cluster_03.png",
+      "x": 325,
+      "y": 721,
+      "w": 93,
+      "h": 72,
+      "centerX": 372,
+      "centerY": 757
+    },
+    {
+      "region": "rock",
+      "source": "ui_assets/generated_map/origin_rock_single_02.png",
+      "x": 288,
+      "y": 752,
+      "w": 77,
+      "h": 78,
+      "centerX": 327,
+      "centerY": 791
+    },
+    {
+      "region": "rock",
+      "source": "ui_assets/generated_map/origin_rock_cluster_02.png",
+      "x": 744,
+      "y": 774,
+      "w": 70,
+      "h": 55,
+      "centerX": 779,
+      "centerY": 802
+    },
+    {
+      "region": "rock",
+      "source": "ui_assets/generated_map/mapgen_rock_01.png",
+      "x": 773,
+      "y": 752,
+      "w": 86,
+      "h": 82,
+      "centerX": 816,
+      "centerY": 793
+    },
+    {
+      "region": "rock",
+      "source": "ui_assets/generated_map/origin_rock_cluster_02.png",
+      "x": 37,
+      "y": 889,
+      "w": 90,
+      "h": 71,
+      "centerX": 82,
+      "centerY": 925
+    },
+    {
+      "region": "rock",
+      "source": "ui_assets/generated_map/mapgen_rock_cluster_01.png",
+      "x": 99,
+      "y": 914,
+      "w": 62,
+      "h": 52,
+      "centerX": 130,
+      "centerY": 940
+    },
+    {
+      "region": "rock",
+      "source": "ui_assets/generated_map/origin_rock_single_01.png",
+      "x": 801,
+      "y": 904,
+      "w": 61,
+      "h": 81,
+      "centerX": 832,
+      "centerY": 945
+    },
+    {
+      "region": "rock",
+      "source": "ui_assets/generated_map/origin_rock_cluster_02.png",
+      "x": 201,
+      "y": 956,
+      "w": 82,
+      "h": 64,
+      "centerX": 242,
+      "centerY": 988
+    },
+    {
+      "region": "rock",
+      "source": "ui_assets/generated_map/origin_rock_cluster_03.png",
+      "x": 843,
+      "y": 954,
+      "w": 87,
+      "h": 67,
+      "centerX": 887,
+      "centerY": 988
+    },
+    {
+      "region": "rock",
+      "source": "ui_assets/generated_map/origin_rock_cluster_01.png",
+      "x": 862,
+      "y": 948,
+      "w": 120,
+      "h": 76,
+      "centerX": 922,
+      "centerY": 986
+    },
+    {
+      "region": "rock",
+      "source": "ui_assets/generated_map/origin_rock_cluster_01.png",
+      "x": 530,
+      "y": 1142,
+      "w": 49,
+      "h": 31,
+      "centerX": 555,
+      "centerY": 1158
+    },
+    {
+      "region": "rock",
+      "source": "ui_assets/generated_map/origin_rock_cluster_02.png",
+      "x": 429,
+      "y": 1193,
+      "w": 60,
+      "h": 47,
+      "centerX": 459,
+      "centerY": 1217
+    },
+    {
+      "region": "rock",
+      "source": "ui_assets/generated_map/origin_rock_cluster_01.png",
+      "x": 658,
+      "y": 1202,
+      "w": 54,
+      "h": 34,
+      "centerX": 685,
+      "centerY": 1219
+    },
+    {
+      "region": "rock",
+      "source": "ui_assets/generated_map/origin_rock_single_02.png",
+      "x": 431,
+      "y": 1219,
+      "w": 71,
+      "h": 72,
+      "centerX": 467,
+      "centerY": 1255
+    },
+    {
+      "region": "rock",
+      "source": "ui_assets/generated_map/origin_rock_single_01.png",
+      "x": 334,
+      "y": 1261,
+      "w": 53,
+      "h": 70,
+      "centerX": 361,
+      "centerY": 1296
+    },
+    {
+      "region": "rock",
+      "source": "ui_assets/generated_map/mapgen_rock_cluster_01.png",
+      "x": 386,
+      "y": 1266,
+      "w": 83,
+      "h": 69,
+      "centerX": 428,
+      "centerY": 1301
+    },
+    {
+      "region": "rock",
+      "source": "ui_assets/generated_map/origin_rock_single_02.png",
+      "x": 756,
+      "y": 1275,
+      "w": 57,
+      "h": 58,
+      "centerX": 785,
+      "centerY": 1304
+    },
+    {
+      "region": "rock",
+      "source": "ui_assets/generated_map/origin_rock_single_02.png",
+      "x": 357,
+      "y": 1318,
+      "w": 46,
+      "h": 46,
+      "centerX": 380,
+      "centerY": 1341
+    },
+    {
+      "region": "rock",
+      "source": "ui_assets/generated_map/origin_rock_cluster_03.png",
+      "x": 365,
+      "y": 1310,
+      "w": 80,
+      "h": 62,
+      "centerX": 405,
+      "centerY": 1341
+    },
+    {
+      "region": "rock",
+      "source": "ui_assets/generated_map/origin_rock_cluster_01.png",
+      "x": 515,
+      "y": 1456,
+      "w": 100,
+      "h": 63,
+      "centerX": 565,
+      "centerY": 1488
+    },
+    {
+      "region": "rock",
+      "source": "ui_assets/generated_map/origin_rock_cluster_03.png",
+      "x": 209,
+      "y": 1508,
+      "w": 55,
+      "h": 42,
+      "centerX": 237,
+      "centerY": 1529
+    },
+    {
+      "region": "rock",
+      "source": "ui_assets/generated_map/origin_rock_cluster_03.png",
+      "x": 518,
+      "y": 1480,
+      "w": 94,
+      "h": 73,
+      "centerX": 565,
+      "centerY": 1517
+    },
+    {
+      "region": "tree",
+      "source": "ui_assets/generated_map/origin_tree_broadleaf_01.png",
+      "x": 560,
+      "y": -38,
+      "w": 158,
+      "h": 165,
+      "centerX": 639,
+      "centerY": 44
+    },
+    {
+      "region": "tree",
+      "source": "ui_assets/generated_map/origin_tree_pine_02.png",
+      "x": 146,
+      "y": -56,
+      "w": 116,
+      "h": 303,
+      "centerX": 204,
+      "centerY": 95
+    },
+    {
+      "region": "tree",
+      "source": "ui_assets/generated_map/origin_tree_pine_01.png",
+      "x": 296,
+      "y": 26,
+      "w": 107,
+      "h": 160,
+      "centerX": 350,
+      "centerY": 106
+    },
+    {
+      "region": "tree",
+      "source": "ui_assets/generated_map/mapgen_tree_cluster_01.png",
+      "x": 860,
+      "y": 43,
+      "w": 132,
+      "h": 120,
+      "centerX": 926,
+      "centerY": 103
+    },
+    {
+      "region": "tree",
+      "source": "ui_assets/generated_map/origin_tree_pine_01.png",
+      "x": 813,
+      "y": 86,
+      "w": 119,
+      "h": 178,
+      "centerX": 873,
+      "centerY": 175
+    },
+    {
+      "region": "tree",
+      "source": "ui_assets/generated_map/origin_tree_edge_cluster_01.png",
+      "x": 43,
+      "y": 109,
+      "w": 112,
+      "h": 212,
+      "centerX": 99,
+      "centerY": 215
+    },
+    {
+      "region": "tree",
+      "source": "ui_assets/generated_map/mapgen_tree_01.png",
+      "x": 549,
+      "y": 168,
+      "w": 109,
+      "h": 121,
+      "centerX": 604,
+      "centerY": 229
+    },
+    {
+      "region": "tree",
+      "source": "ui_assets/generated_map/origin_tree_broadleaf_01.png",
+      "x": 808,
+      "y": 157,
+      "w": 114,
+      "h": 119,
+      "centerX": 865,
+      "centerY": 217
+    },
+    {
+      "region": "tree",
+      "source": "ui_assets/generated_map/origin_tree_cluster_02.png",
+      "x": 115,
+      "y": 213,
+      "w": 141,
+      "h": 133,
+      "centerX": 186,
+      "centerY": 280
+    },
+    {
+      "region": "tree",
+      "source": "ui_assets/generated_map/mapgen_tree_01.png",
+      "x": 258,
+      "y": 203,
+      "w": 105,
+      "h": 116,
+      "centerX": 311,
+      "centerY": 261
+    },
+    {
+      "region": "tree",
+      "source": "ui_assets/generated_map/mapgen_tree_cluster_01.png",
+      "x": 372,
+      "y": 296,
+      "w": 77,
+      "h": 70,
+      "centerX": 411,
+      "centerY": 331
+    },
+    {
+      "region": "tree",
+      "source": "ui_assets/generated_map/origin_tree_broadleaf_02.png",
+      "x": 544,
+      "y": 270,
+      "w": 116,
+      "h": 140,
+      "centerX": 602,
+      "centerY": 340
+    },
+    {
+      "region": "tree",
+      "source": "ui_assets/generated_map/origin_tree_cluster_01.png",
+      "x": 589,
+      "y": 261,
+      "w": 114,
+      "h": 143,
+      "centerX": 646,
+      "centerY": 333
+    },
+    {
+      "region": "tree",
+      "source": "ui_assets/generated_map/origin_tree_broadleaf_02.png",
+      "x": 253,
+      "y": 352,
+      "w": 79,
+      "h": 95,
+      "centerX": 293,
+      "centerY": 400
+    },
+    {
+      "region": "tree",
+      "source": "ui_assets/generated_map/origin_tree_cluster_01.png",
+      "x": 322,
+      "y": 325,
+      "w": 103,
+      "h": 129,
+      "centerX": 374,
+      "centerY": 390
+    },
+    {
+      "region": "tree",
+      "source": "ui_assets/generated_map/origin_tree_broadleaf_02.png",
+      "x": 783,
+      "y": 339,
+      "w": 80,
+      "h": 97,
+      "centerX": 823,
+      "centerY": 388
+    },
+    {
+      "region": "tree",
+      "source": "ui_assets/generated_map/origin_tree_cluster_01.png",
+      "x": 815,
+      "y": 331,
+      "w": 94,
+      "h": 118,
+      "centerX": 862,
+      "centerY": 390
+    },
+    {
+      "region": "tree",
+      "source": "ui_assets/generated_map/origin_tree_cluster_02.png",
+      "x": 155,
+      "y": 521,
+      "w": 79,
+      "h": 74,
+      "centerX": 195,
+      "centerY": 558
+    },
+    {
+      "region": "tree",
+      "source": "ui_assets/generated_map/origin_tree_broadleaf_01.png",
+      "x": 364,
+      "y": 519,
+      "w": 83,
+      "h": 87,
+      "centerX": 406,
+      "centerY": 563
+    },
+    {
+      "region": "tree",
+      "source": "ui_assets/generated_map/origin_tree_pine_01.png",
+      "x": 378,
+      "y": 445,
+      "w": 164,
+      "h": 246,
+      "centerX": 460,
+      "centerY": 568
+    },
+    {
+      "region": "tree",
+      "source": "ui_assets/generated_map/mapgen_tree_01.png",
+      "x": 683,
+      "y": 487,
+      "w": 118,
+      "h": 131,
+      "centerX": 742,
+      "centerY": 553
+    },
+    {
+      "region": "tree",
+      "source": "ui_assets/generated_map/origin_tree_broadleaf_02.png",
+      "x": 725,
+      "y": 451,
+      "w": 161,
+      "h": 195,
+      "centerX": 806,
+      "centerY": 549
+    },
+    {
+      "region": "tree",
+      "source": "ui_assets/generated_map/origin_tree_cluster_02.png",
+      "x": 461,
+      "y": 550,
+      "w": 133,
+      "h": 125,
+      "centerX": 528,
+      "centerY": 613
+    },
+    {
+      "region": "tree",
+      "source": "ui_assets/generated_map/origin_tree_broadleaf_01.png",
+      "x": 212,
+      "y": 598,
+      "w": 115,
+      "h": 120,
+      "centerX": 270,
+      "centerY": 658
+    },
+    {
+      "region": "tree",
+      "source": "ui_assets/generated_map/origin_tree_edge_cluster_01.png",
+      "x": -32,
+      "y": 619,
+      "w": 121,
+      "h": 229,
+      "centerX": 28,
+      "centerY": 734
+    },
+    {
+      "region": "tree",
+      "source": "ui_assets/generated_map/origin_tree_edge_cluster_01.png",
+      "x": -10,
+      "y": 702,
+      "w": 72,
+      "h": 136,
+      "centerX": 26,
+      "centerY": 770
+    },
+    {
+      "region": "tree",
+      "source": "ui_assets/generated_map/origin_tree_pine_01.png",
+      "x": 496,
+      "y": 710,
+      "w": 76,
+      "h": 114,
+      "centerX": 534,
+      "centerY": 767
+    },
+    {
+      "region": "tree",
+      "source": "ui_assets/generated_map/origin_tree_edge_cluster_01.png",
+      "x": 66,
+      "y": 698,
+      "w": 136,
+      "h": 257,
+      "centerX": 134,
+      "centerY": 827
+    },
+    {
+      "region": "tree",
+      "source": "ui_assets/generated_map/origin_tree_broadleaf_01.png",
+      "x": 202,
+      "y": 794,
+      "w": 75,
+      "h": 78,
+      "centerX": 240,
+      "centerY": 833
+    },
+    {
+      "region": "tree",
+      "source": "ui_assets/generated_map/mapgen_tree_cluster_01.png",
+      "x": 371,
+      "y": 761,
+      "w": 115,
+      "h": 105,
+      "centerX": 429,
+      "centerY": 814
+    },
+    {
+      "region": "tree",
+      "source": "ui_assets/generated_map/origin_tree_broadleaf_02.png",
+      "x": 408,
+      "y": 806,
+      "w": 125,
+      "h": 151,
+      "centerX": 471,
+      "centerY": 882
+    },
+    {
+      "region": "tree",
+      "source": "ui_assets/generated_map/origin_tree_broadleaf_01.png",
+      "x": 96,
+      "y": 892,
+      "w": 117,
+      "h": 122,
+      "centerX": 155,
+      "centerY": 953
+    },
+    {
+      "region": "tree",
+      "source": "ui_assets/generated_map/origin_tree_cluster_01.png",
+      "x": 335,
+      "y": 872,
+      "w": 87,
+      "h": 109,
+      "centerX": 379,
+      "centerY": 927
+    },
+    {
+      "region": "tree",
+      "source": "ui_assets/generated_map/origin_tree_cluster_02.png",
+      "x": 56,
+      "y": 989,
+      "w": 94,
+      "h": 88,
+      "centerX": 103,
+      "centerY": 1033
+    },
+    {
+      "region": "tree",
+      "source": "ui_assets/generated_map/origin_tree_broadleaf_02.png",
+      "x": 33,
+      "y": 1026,
+      "w": 121,
+      "h": 146,
+      "centerX": 94,
+      "centerY": 1099
+    },
+    {
+      "region": "tree",
+      "source": "ui_assets/generated_map/origin_tree_pine_01.png",
+      "x": 602,
+      "y": 997,
+      "w": 163,
+      "h": 244,
+      "centerX": 684,
+      "centerY": 1119
+    },
+    {
+      "region": "tree",
+      "source": "ui_assets/generated_map/mapgen_tree_01.png",
+      "x": 61,
+      "y": 1107,
+      "w": 80,
+      "h": 88,
+      "centerX": 101,
+      "centerY": 1151
+    },
+    {
+      "region": "tree",
+      "source": "ui_assets/generated_map/origin_tree_cluster_01.png",
+      "x": 140,
+      "y": 1070,
+      "w": 123,
+      "h": 154,
+      "centerX": 202,
+      "centerY": 1147
+    },
+    {
+      "region": "tree",
+      "source": "ui_assets/generated_map/origin_tree_pine_01.png",
+      "x": 326,
+      "y": 1075,
+      "w": 114,
+      "h": 171,
+      "centerX": 383,
+      "centerY": 1161
+    },
+    {
+      "region": "tree",
+      "source": "ui_assets/generated_map/origin_tree_edge_cluster_01.png",
+      "x": 589,
+      "y": 1078,
+      "w": 94,
+      "h": 178,
+      "centerX": 636,
+      "centerY": 1167
+    },
+    {
+      "region": "tree",
+      "source": "ui_assets/generated_map/origin_tree_broadleaf_02.png",
+      "x": 51,
+      "y": 1126,
+      "w": 148,
+      "h": 179,
+      "centerX": 125,
+      "centerY": 1216
+    },
+    {
+      "region": "tree",
+      "source": "ui_assets/generated_map/origin_tree_pine_02.png",
+      "x": 564,
+      "y": 998,
+      "w": 155,
+      "h": 405,
+      "centerX": 642,
+      "centerY": 1201
+    },
+    {
+      "region": "tree",
+      "source": "ui_assets/generated_map/mapgen_tree_01.png",
+      "x": 17,
+      "y": 1222,
+      "w": 110,
+      "h": 122,
+      "centerX": 72,
+      "centerY": 1283
+    },
+    {
+      "region": "tree",
+      "source": "ui_assets/generated_map/origin_tree_cluster_01.png",
+      "x": 528,
+      "y": 1173,
+      "w": 119,
+      "h": 149,
+      "centerX": 588,
+      "centerY": 1248
+    },
+    {
+      "region": "tree",
+      "source": "ui_assets/generated_map/origin_tree_cluster_02.png",
+      "x": 801,
+      "y": 1204,
+      "w": 104,
+      "h": 98,
+      "centerX": 853,
+      "centerY": 1253
+    },
+    {
+      "region": "tree",
+      "source": "ui_assets/generated_map/mapgen_tree_01.png",
+      "x": 253,
+      "y": 1313,
+      "w": 102,
+      "h": 113,
+      "centerX": 304,
+      "centerY": 1370
+    },
+    {
+      "region": "tree",
+      "source": "ui_assets/generated_map/origin_tree_cluster_02.png",
+      "x": 129,
+      "y": 1360,
+      "w": 153,
+      "h": 144,
+      "centerX": 206,
+      "centerY": 1432
+    },
+    {
+      "region": "tree",
+      "source": "ui_assets/generated_map/origin_tree_broadleaf_01.png",
+      "x": 95,
+      "y": 1414,
+      "w": 112,
+      "h": 117,
+      "centerX": 151,
+      "centerY": 1473
+    },
+    {
+      "region": "tree",
+      "source": "ui_assets/generated_map/mapgen_tree_01.png",
+      "x": 740,
+      "y": 1474,
+      "w": 141,
+      "h": 156,
+      "centerX": 811,
+      "centerY": 1552
+    },
+    {
+      "region": "tree",
+      "source": "ui_assets/generated_map/origin_tree_pine_02.png",
+      "x": -14,
+      "y": 1502,
+      "w": 84,
+      "h": 220,
+      "centerX": 28,
+      "centerY": 1612
+    },
+    {
+      "region": "tree",
+      "source": "ui_assets/generated_map/origin_tree_pine_01.png",
+      "x": 94,
+      "y": 1504,
+      "w": 117,
+      "h": 175,
+      "centerX": 153,
+      "centerY": 1592
+    },
+    {
+      "region": "tree",
+      "source": "ui_assets/generated_map/mapgen_tree_01.png",
+      "x": 305,
+      "y": 1548,
+      "w": 114,
+      "h": 126,
+      "centerX": 362,
+      "centerY": 1611
+    },
+    {
+      "region": "tree",
+      "source": "ui_assets/generated_map/origin_tree_broadleaf_02.png",
+      "x": 461,
+      "y": 1540,
+      "w": 121,
+      "h": 146,
+      "centerX": 522,
+      "centerY": 1613
+    },
+    {
+      "region": "tree",
+      "source": "ui_assets/generated_map/origin_tree_edge_cluster_01.png",
+      "x": 793,
+      "y": 1453,
+      "w": 155,
+      "h": 293,
+      "centerX": 871,
+      "centerY": 1600
+    },
+    {
+      "region": "tree",
+      "source": "ui_assets/generated_map/origin_tree_cluster_01.png",
+      "x": 42,
+      "y": 1585,
+      "w": 96,
+      "h": 120,
+      "centerX": 90,
+      "centerY": 1645
+    },
+    {
+      "region": "tree",
+      "source": "ui_assets/generated_map/mapgen_tree_cluster_01.png",
+      "x": 160,
+      "y": 1604,
+      "w": 100,
+      "h": 91,
+      "centerX": 210,
+      "centerY": 1650
+    },
+    {
+      "region": "tree",
+      "source": "ui_assets/generated_map/origin_tree_pine_02.png",
+      "x": 192,
+      "y": 1516,
+      "w": 105,
+      "h": 275,
+      "centerX": 245,
+      "centerY": 1654
+    },
+    {
+      "region": "tree",
+      "source": "ui_assets/generated_map/origin_tree_cluster_02.png",
+      "x": 414,
+      "y": 1574,
+      "w": 126,
+      "h": 118,
+      "centerX": 477,
+      "centerY": 1633
+    },
+    {
+      "region": "tree",
+      "source": "ui_assets/generated_map/origin_tree_broadleaf_01.png",
+      "x": 674,
+      "y": 1550,
+      "w": 162,
+      "h": 170,
+      "centerX": 755,
+      "centerY": 1635
+    },
+    {
+      "region": "tree",
+      "source": "ui_assets/generated_map/origin_tree_broadleaf_02.png",
+      "x": 744,
+      "y": 1571,
+      "w": 116,
+      "h": 140,
+      "centerX": 802,
+      "centerY": 1641
+    }
+  ]
+}
