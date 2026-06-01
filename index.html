@@ -254,7 +254,27 @@
     return isPassable(x, y) ? "background" : "blocked";
   }
   function canStand(x, y, r = 10) {
-    return isPassable(x, y) && isPassable(x - r, y - r) && isPassable(x + r, y - r) && isPassable(x - r, y + r) && isPassable(x + r, y + r);
+    const samples = [
+      [0, 0],
+      [-r, 0],
+      [r, 0],
+      [0, -r],
+      [0, r]
+    ];
+    let pass = 0;
+    for (const [dx, dy] of samples) if (isPassable(x + dx, y + dy)) pass++;
+    return pass >= 4;
+  }
+  function findNearestStandable(x, y, r = 7) {
+    if (canStand(x, y, r)) return { x, y };
+    for (let radius = cell; radius <= cell * 12; radius += 4) {
+      for (let angle = 0; angle < Math.PI * 2; angle += Math.PI / 18) {
+        const nx = Math.max(12, Math.min(world.w - 12, x + Math.cos(angle) * radius));
+        const ny = Math.max(12, Math.min(world.h - 12, y + Math.sin(angle) * radius));
+        if (canStand(nx, ny, r)) return { x: nx, y: ny };
+      }
+    }
+    return { x, y };
   }
   function isGrass(x, y) { return regionAt(x, y) === "grass"; }
   function isWater(x, y) { return regionAt(x, y) === "water"; }
@@ -283,7 +303,8 @@
     config.bosses = selected.length ? selected : ["burger"];
     config.count = config.bosses.length;
     rngSeed = 123456789 + config.count * 97 + config.bosses.join("").length;
-    player = { x: GRID.editor_markers.start_cell_approx.x * cell + 12, y: GRID.editor_markers.start_cell_approx.y * cell + 12, dir: "front", hp: 10, shield: 0, inv: 0, hidden: false, hurtFlash: 0 };
+    const start = findNearestStandable(GRID.editor_markers.start_cell_approx.x * cell + 12, GRID.editor_markers.start_cell_approx.y * cell + 12, 7);
+    player = { x: start.x, y: start.y, dir: "front", hp: 10, shield: 0, inv: 0, hidden: false, hurtFlash: 0 };
     bosses = []; armors = []; warnings = []; particles = [];
     const armorCount = config.count >= 15 ? 7 : config.count >= 10 ? 5 : 4;
     for (let i = 0; i < armorCount; i++) armors.push({ ...findSpot(false), taken: false, pulse: rand() * 10 });
@@ -313,11 +334,16 @@
     if (pointer.active) {
       const dx = pointer.x - pointer.sx, dy = pointer.y - pointer.sy;
       if (Math.hypot(dx, dy) > 8) {
-        if (Math.abs(dx) > Math.abs(dy)) { x = Math.sign(dx); y = 0; }
-        else { y = Math.sign(dy); x = 0; }
+        const len = Math.hypot(dx, dy);
+        x = dx / len;
+        y = dy / len;
       }
     }
-    if (x && y) { if (Math.abs(x) > Math.abs(y)) y = 0; else x = 0; }
+    if (x || y) {
+      const len = Math.hypot(x, y);
+      x /= len;
+      y /= len;
+    }
     return { x, y };
   }
   function tryMove(obj, dx, dy, r = 12) {
@@ -345,8 +371,12 @@
   function update(dt) {
     const v = getInputVector();
     const speed = cell * 2;
-    tryMove(player, v.x * speed * dt, v.y * speed * dt, 10);
-    if (v.x < 0) player.dir = "left"; else if (v.x > 0) player.dir = "right"; else if (v.y < 0) player.dir = "back"; else if (v.y > 0) player.dir = "front";
+    tryMove(player, v.x * speed * dt, v.y * speed * dt, 7);
+    if (Math.abs(v.x) > Math.abs(v.y)) {
+      if (v.x < -0.1) player.dir = "left"; else if (v.x > 0.1) player.dir = "right";
+    } else {
+      if (v.y < -0.1) player.dir = "back"; else if (v.y > 0.1) player.dir = "front";
+    }
     player.hidden = isGrass(player.x, player.y);
     player.inv = Math.max(0, player.inv - dt);
     player.hurtFlash = Math.max(0, player.hurtFlash - dt);
