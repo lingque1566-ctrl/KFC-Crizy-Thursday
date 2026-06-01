@@ -59,7 +59,11 @@ html = f"""<!doctype html>
     .boss-card.active .boss-counter {{ background: #cf262b; color: #fff; }}
     .boss-minus {{ position: absolute; right: -8px; top: -8px; width: 28px; height: 28px; border: 0; border-radius: 50%; background: #304427; color: #fff; font-size: 20px; line-height: 1; font-weight: 900; box-shadow: 0 6px 14px rgba(48,68,39,.25); cursor: pointer; display: none; pointer-events: auto; }}
     .boss-card.active .boss-minus {{ display: grid; place-items: center; }}
-    .count-summary {{ display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 42px; padding: 10px 12px; border-radius: 12px; border: 2px solid #e7dfc8; background: #fffdf8; font-weight: 800; color: #304427; }}
+    .intensity-grid {{ display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }}
+    .intensity-card {{ display: grid; align-content: center; gap: 2px; min-height: 56px; padding: 8px 10px; border-radius: 12px; border: 2px solid #e7dfc8; background: #fffdf8; color: #304427; font-weight: 900; text-align: center; cursor: pointer; transition: .16s ease; }}
+    .intensity-card span {{ font-size: 11px; color: #7a8b66; font-weight: 800; line-height: 1.2; }}
+    .intensity-card.active {{ border-color: #cf262b; background: #fff2f2; color: #cf262b; box-shadow: 0 8px 18px rgba(207,38,43,.1); }}
+    .count-summary {{ display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 42px; margin-top: 10px; padding: 10px 12px; border-radius: 12px; border: 2px solid #e7dfc8; background: #fffdf8; font-weight: 800; color: #304427; }}
     .count-summary strong {{ color: #cf262b; font-size: 20px; }}
     .primary {{ width: 100%; min-height: 52px; margin-top: 18px; border: 0; border-radius: 14px; color: #fff; background: #cf262b; font-weight: 900; box-shadow: 0 10px 20px rgba(207,38,43,.24); }}
     .note {{ margin: 10px 0 0; color: #7a6f55; font-size: 12px; line-height: 1.5; }}
@@ -77,6 +81,7 @@ html = f"""<!doctype html>
       .boss-grid {{ grid-template-columns: 1fr; }}
       .boss-card {{ min-height: 64px; }}
       .boss-card img {{ width: 40px; height: 40px; }}
+      .intensity-grid {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }}
     }}
   </style>
 </head>
@@ -95,8 +100,9 @@ html = f"""<!doctype html>
       <p class="subtitle">扮演马不停蹄，在快餐荒野里绕开食物动物 Boss，穿过草丛和窄路，从出口准点下班。</p>
       <div class="section-title">P0 Boss 类型</div>
       <div id="bossGrid" class="boss-grid"></div>
-      <div class="section-title">Boss 数量</div>
-      <div class="count-summary"><span>点击卡片 +1，点减号 -1</span><strong id="bossTotal">8</strong></div>
+      <div class="section-title">选择星期四强度</div>
+      <div id="intensityGrid" class="intensity-grid"></div>
+      <div class="count-summary"><span id="intensityHint">点击卡片 +1，点减号 -1</span><strong id="bossTotal">8</strong></div>
       <button class="primary" id="startBtn">开始突围</button>
       <p class="note">单文件版已内嵌地图、遮罩和角色素材，可直接把这个 HTML 发给朋友打开游玩。P0 先实现汉堡豹、炸鸡犀牛、可乐水母、鸡块龟。当前版本：Boss 计数卡 v2。</p>
     </section>
@@ -123,7 +129,14 @@ html = f"""<!doctype html>
     {{ id: "lion", name: "原味鸡狮", img: ASSETS.burger, desc: "后续版本", enabled: false }},
     {{ id: "owl", name: "蛋挞鸮", img: ASSETS.jelly, desc: "后续版本", enabled: false }}
   ];
+  const INTENSITY_PRESETS = [
+    {{ id: "normal", name: "普通星期四", total: 5, desc: "轻松摸鱼" }},
+    {{ id: "crazy", name: "疯狂星期四", total: 8, desc: "标准突围" }},
+    {{ id: "hell", name: "地狱星期四", total: 16, desc: "高压挑战" }},
+    {{ id: "custom", name: "用户自定义", total: null, desc: "手动配比" }}
+  ];
   const bossCounts = {{ burger: 2, rhino: 2, jelly: 2, turtle: 2 }};
+  let currentIntensity = "crazy";
   const canvas = document.getElementById("gameCanvas");
   const ctx = canvas.getContext("2d");
   const mini = document.getElementById("miniMap");
@@ -185,9 +198,38 @@ html = f"""<!doctype html>
       }}
       grid.appendChild(card);
     }});
+    buildIntensity();
     renderBossCounts();
   }}
+  function buildIntensity() {{
+    const grid = document.getElementById("intensityGrid");
+    grid.innerHTML = "";
+    INTENSITY_PRESETS.forEach(preset => {{
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "intensity-card";
+      card.dataset.intensity = preset.id;
+      const countLabel = preset.total == null ? "自定义" : `${{preset.total}} 个 Boss`;
+      card.innerHTML = `<strong>${{preset.name}}</strong><span>${{countLabel}} · ${{preset.desc}}</span>`;
+      card.addEventListener("click", () => selectIntensity(preset.id));
+      grid.appendChild(card);
+    }});
+  }}
+  function selectIntensity(id) {{
+    currentIntensity = id;
+    const preset = INTENSITY_PRESETS.find(item => item.id === id);
+    if (preset && preset.total != null) distributeBossCount(preset.total);
+    renderBossCounts();
+  }}
+  function distributeBossCount(total) {{
+    const activeIds = BOSS_DEFS.filter(item => item.enabled).map(item => item.id);
+    activeIds.forEach(id => bossCounts[id] = 0);
+    for (let i = 0; i < total; i++) {{
+      bossCounts[activeIds[i % activeIds.length]]++;
+    }}
+  }}
   function changeBossCount(id, delta) {{
+    currentIntensity = "custom";
     bossCounts[id] = Math.max(0, Math.min(15, (bossCounts[id] || 0) + delta));
     renderBossCounts();
   }}
@@ -201,6 +243,13 @@ html = f"""<!doctype html>
       card.querySelector(".boss-counter").textContent = count;
     }});
     document.getElementById("bossTotal").textContent = total;
+    document.querySelectorAll(".intensity-card").forEach(card => {{
+      card.classList.toggle("active", card.dataset.intensity === currentIntensity);
+    }});
+    const activePreset = INTENSITY_PRESETS.find(item => item.id === currentIntensity);
+    document.getElementById("intensityHint").textContent = activePreset && activePreset.id !== "custom"
+      ? `${{activePreset.name}}：${{total}} 个 Boss，仍可点卡片微调`
+      : "用户自定义：点击卡片 +1，点减号 -1";
     document.getElementById("startBtn").disabled = total <= 0;
     document.getElementById("startBtn").textContent = total > 0 ? `开始突围（${{total}} 个 Boss）` : "至少选择 1 个 Boss";
   }}
