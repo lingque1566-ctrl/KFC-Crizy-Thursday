@@ -15,16 +15,18 @@
     .subtitle { margin: 0 0 18px; color: #5b6b42; font-size: 15px; line-height: 1.6; }
     .section-title { margin: 18px 0 10px; font-weight: 800; color: #304427; }
     .boss-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    .boss-card { display: flex; gap: 10px; align-items: center; min-height: 76px; border: 2px solid #e7dfc8; background: #fffdf8; border-radius: 12px; padding: 9px; color: #2e3a27; cursor: pointer; transition: .16s ease; }
-    .boss-card input { width: 18px; height: 18px; accent-color: #cf262b; flex: 0 0 auto; }
+    .boss-card { position: relative; display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 10px; align-items: center; min-height: 76px; border: 2px solid #e7dfc8; background: #fffdf8; border-radius: 12px; padding: 9px; color: #2e3a27; cursor: pointer; transition: .16s ease; user-select: none; }
     .boss-card img { width: 46px; height: 46px; object-fit: contain; flex: 0 0 auto; }
     .boss-card strong { display: block; font-size: 14px; }
     .boss-card span { display: block; margin-top: 3px; color: #71805d; font-size: 12px; line-height: 1.25; }
-    .boss-card.enabled:has(input:checked) { border-color: #cf262b; box-shadow: 0 8px 18px rgba(207,38,43,.12); transform: translateY(-1px); }
+    .boss-card.active { border-color: #cf262b; box-shadow: 0 8px 18px rgba(207,38,43,.12); transform: translateY(-1px); }
     .boss-card.locked { opacity: .52; cursor: not-allowed; }
-    .count-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-    .count-row label { display: flex; justify-content: center; align-items: center; gap: 6px; min-height: 42px; border-radius: 12px; border: 2px solid #e7dfc8; background: #fffdf8; font-weight: 800; }
-    .count-row input { accent-color: #cf262b; }
+    .boss-counter { display: grid; place-items: center; min-width: 32px; height: 32px; padding: 0 8px; border-radius: 999px; background: #f4f1e4; color: #304427; font-weight: 900; }
+    .boss-card.active .boss-counter { background: #cf262b; color: #fff; }
+    .boss-minus { position: absolute; right: -8px; top: -8px; width: 28px; height: 28px; border: 0; border-radius: 50%; background: #304427; color: #fff; font-size: 20px; line-height: 1; font-weight: 900; box-shadow: 0 6px 14px rgba(48,68,39,.25); cursor: pointer; display: none; pointer-events: auto; }
+    .boss-card.active .boss-minus { display: grid; place-items: center; }
+    .count-summary { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 42px; padding: 10px 12px; border-radius: 12px; border: 2px solid #e7dfc8; background: #fffdf8; font-weight: 800; color: #304427; }
+    .count-summary strong { color: #cf262b; font-size: 20px; }
     .primary { width: 100%; min-height: 52px; margin-top: 18px; border: 0; border-radius: 14px; color: #fff; background: #cf262b; font-weight: 900; box-shadow: 0 10px 20px rgba(207,38,43,.24); }
     .note { margin: 10px 0 0; color: #7a6f55; font-size: 12px; line-height: 1.5; }
     #hud { position: fixed; inset: 0; z-index: 4; pointer-events: none; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.32); }
@@ -60,12 +62,7 @@
       <div class="section-title">P0 Boss 类型</div>
       <div id="bossGrid" class="boss-grid"></div>
       <div class="section-title">Boss 数量</div>
-      <div class="count-row">
-        <label><input type="radio" name="count" value="5">5</label>
-        <label><input type="radio" name="count" value="8" checked>8</label>
-        <label><input type="radio" name="count" value="10">10</label>
-        <label><input type="radio" name="count" value="15">15</label>
-      </div>
+      <div class="count-summary"><span>点击卡片 +1，点减号 -1</span><strong id="bossTotal">8</strong></div>
       <button class="primary" id="startBtn">开始突围</button>
       <p class="note">单文件版已内嵌地图、遮罩和角色素材，可直接把这个 HTML 发给朋友打开游玩。P0 先实现汉堡豹、炸鸡犀牛、可乐水母、鸡块龟。</p>
     </section>
@@ -92,6 +89,7 @@
     { id: "lion", name: "原味鸡狮", img: ASSETS.burger, desc: "后续版本", enabled: false },
     { id: "owl", name: "蛋挞鸮", img: ASSETS.jelly, desc: "后续版本", enabled: false }
   ];
+  const bossCounts = { burger: 2, rhino: 2, jelly: 2, turtle: 2 };
   const canvas = document.getElementById("gameCanvas");
   const ctx = canvas.getContext("2d");
   const mini = document.getElementById("miniMap");
@@ -139,11 +137,38 @@
     const grid = document.getElementById("bossGrid");
     grid.innerHTML = "";
     BOSS_DEFS.forEach((b, i) => {
-      const label = document.createElement("label");
-      label.className = "boss-card " + (b.enabled ? "enabled" : "locked");
-      label.innerHTML = `<input type="checkbox" value="${b.id}" ${b.enabled ? "" : "disabled"} ${i < 4 ? "checked" : ""}><img src="${b.img}" alt=""><div><strong>${b.name}</strong><span>${b.desc}</span></div>`;
-      grid.appendChild(label);
+      if (!(b.id in bossCounts)) bossCounts[b.id] = 0;
+      const card = document.createElement("div");
+      card.className = "boss-card " + (b.enabled ? "enabled" : "locked");
+      card.dataset.boss = b.id;
+      card.innerHTML = `<img src="${b.img}" alt=""><div><strong>${b.name}</strong><span>${b.desc}</span></div><div class="boss-counter">0</div><button class="boss-minus" type="button" aria-label="减少${b.name}数量">-</button>`;
+      if (b.enabled) {
+        card.addEventListener("click", () => changeBossCount(b.id, 1));
+        card.querySelector(".boss-minus").addEventListener("click", (event) => {
+          event.stopPropagation();
+          changeBossCount(b.id, -1);
+        });
+      }
+      grid.appendChild(card);
     });
+    renderBossCounts();
+  }
+  function changeBossCount(id, delta) {
+    bossCounts[id] = Math.max(0, Math.min(15, (bossCounts[id] || 0) + delta));
+    renderBossCounts();
+  }
+  function renderBossCounts() {
+    let total = 0;
+    document.querySelectorAll(".boss-card").forEach(card => {
+      const id = card.dataset.boss;
+      const count = bossCounts[id] || 0;
+      total += count;
+      card.classList.toggle("active", count > 0);
+      card.querySelector(".boss-counter").textContent = count;
+    });
+    document.getElementById("bossTotal").textContent = total;
+    document.getElementById("startBtn").disabled = total <= 0;
+    document.getElementById("startBtn").textContent = total > 0 ? `开始突围（${total} 个 Boss）` : "至少选择 1 个 Boss";
   }
   function resize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -199,9 +224,12 @@
   }
   const exit = { x: GRID.editor_markers.exit_cell_approx.x * cell + 12, y: GRID.editor_markers.exit_cell_approx.y * cell + 12, r: 34 };
   function startGame() {
-    const selected = [...document.querySelectorAll("#bossGrid input:checked")].map(el => el.value);
+    const selected = [];
+    Object.entries(bossCounts).forEach(([id, count]) => {
+      for (let i = 0; i < count; i++) selected.push(id);
+    });
     config.bosses = selected.length ? selected : ["burger"];
-    config.count = Number(document.querySelector("input[name=count]:checked").value || 8);
+    config.count = config.bosses.length;
     rngSeed = 123456789 + config.count * 97 + config.bosses.join("").length;
     player = { x: GRID.editor_markers.start_cell_approx.x * cell + 12, y: GRID.editor_markers.start_cell_approx.y * cell + 12, dir: "front", hp: 10, shield: 0, inv: 0, hidden: false, hurtFlash: 0 };
     bosses = []; armors = []; warnings = []; particles = [];
