@@ -38,8 +38,15 @@
     .note { margin: 10px 0 0; color: #7a6f55; font-size: 12px; line-height: 1.5; }
     #hud { position: fixed; inset: 0; z-index: 4; pointer-events: none; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.32); }
     .hud-top { position: absolute; top: max(10px, env(safe-area-inset-top)); left: 10px; right: 10px; display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
-    .hud-pill { min-width: 72px; padding: 8px 10px; border-radius: 12px; background: rgba(21, 33, 23, .62); backdrop-filter: blur(8px); font-size: 13px; font-weight: 800; line-height: 1.35; }
-    #miniMap { width: 94px; height: 167px; border-radius: 10px; border: 2px solid rgba(255,255,255,.72); background: rgba(255,255,255,.18); }
+    .hud-right { display: grid; gap: 8px; justify-items: end; }
+    .hud-pill { min-width: 92px; padding: 9px 10px; border-radius: 14px; background: rgba(21, 33, 23, .68); backdrop-filter: blur(8px); font-size: 13px; font-weight: 900; line-height: 1.2; }
+    .stat-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .stat-icon { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 8px; background: rgba(255,255,255,.18); box-shadow: inset 0 0 0 1px rgba(255,255,255,.22); font-size: 14px; line-height: 1; }
+    .stat-icon.heart { color: #ff4a57; }
+    .stat-icon.shield { background: #3a7ee6; clip-path: polygon(50% 4%, 86% 18%, 78% 70%, 50% 94%, 22% 70%, 14% 18%); border-radius: 0; }
+    .stat-value { min-width: 24px; text-align: right; font-size: 18px; font-weight: 950; }
+    .exit-btn { pointer-events: auto; border: 0; border-radius: 12px; min-height: 34px; padding: 0 12px; background: rgba(207,38,43,.9); color: #fff; font-size: 13px; font-weight: 900; box-shadow: 0 8px 16px rgba(80,24,24,.22); cursor: pointer; }
+    #miniMap { width: 104px; height: 184px; border-radius: 12px; border: 2px solid rgba(255,255,255,.82); background: #dcebcf; box-shadow: 0 10px 22px rgba(18,35,23,.22), inset 0 0 0 2px rgba(33,65,44,.16); }
     #toast { position: absolute; left: 50%; bottom: max(22px, env(safe-area-inset-bottom)); transform: translateX(-50%); max-width: calc(100vw - 28px); padding: 9px 12px; border-radius: 999px; background: rgba(21,33,23,.7); font-size: 13px; opacity: 0; transition: opacity .2s ease; }
     #result .panel { text-align: center; max-width: 460px; }
     #result h2 { margin: 0 0 10px; color: #c72125; font-size: 34px; }
@@ -58,8 +65,14 @@
   <canvas id="gameCanvas"></canvas>
   <div id="hud" class="hidden">
     <div class="hud-top">
-      <canvas id="miniMap" width="94" height="167"></canvas>
-      <div class="hud-pill">生命 <span id="hpText">10</span><br>护盾 <span id="shieldText">0</span></div>
+      <canvas id="miniMap" width="104" height="184"></canvas>
+      <div class="hud-right">
+        <button id="exitBtn" class="exit-btn" type="button">退出</button>
+        <div class="hud-pill">
+          <div class="stat-row"><span class="stat-icon heart">♥</span><span>生命</span><span class="stat-value" id="hpText">10</span></div>
+          <div class="stat-row"><span class="stat-icon shield"></span><span>护盾</span><span class="stat-value" id="shieldText">0</span></div>
+        </div>
+      </div>
     </div>
     <div id="toast">按住任意位置拖动移动</div>
   </div>
@@ -120,6 +133,7 @@
   const world = { w: GRID.image_width_px, h: GRID.image_height_px };
   const img = {};
   const off = {};
+  let miniTerrain = null;
   let state = "start";
   let last = 0;
   let camera = { x: 0, y: 0, scale: 1, shake: 0 };
@@ -199,7 +213,8 @@
   }
   function changeBossCount(id, delta) {
     currentIntensity = "custom";
-    bossCounts[id] = Math.max(0, Math.min(15, (bossCounts[id] || 0) + delta));
+    bossCounts[id] = Math.max(0, Math.min(4, (bossCounts[id] || 0) + delta));
+    if (delta > 0 && bossCounts[id] >= 4) showToast("单类 Boss 上限 4 个");
     renderBossCounts();
   }
   function renderBossCounts() {
@@ -518,8 +533,41 @@
   }
   function drawMiniMap() {
     miniCtx.clearRect(0,0,mini.width,mini.height);
-    miniCtx.drawImage(img.mask, 0, 0, mini.width, mini.height);
+    if (!miniTerrain) {
+      miniTerrain = document.createElement("canvas");
+      miniTerrain.width = mini.width;
+      miniTerrain.height = mini.height;
+      const mx = miniTerrain.getContext("2d");
+      mx.fillStyle = "#dcebcf";
+      mx.fillRect(0, 0, mini.width, mini.height);
+      const imageData = mx.getImageData(0, 0, mini.width, mini.height);
+      const data = imageData.data;
+      const colors = {
+        background: [210, 232, 196],
+        grass: [113, 181, 133],
+        water: [111, 150, 185],
+        blocked: [63, 89, 70]
+      };
+      for (let y = 0; y < mini.height; y++) {
+        for (let x = 0; x < mini.width; x++) {
+          const wx = x / mini.width * world.w;
+          const wy = y / mini.height * world.h;
+          const color = colors[regionAt(wx, wy)] || colors.blocked;
+          const i = (y * mini.width + x) * 4;
+          data[i] = color[0]; data[i + 1] = color[1]; data[i + 2] = color[2]; data[i + 3] = 255;
+        }
+      }
+      mx.putImageData(imageData, 0, 0);
+      mx.fillStyle = "rgba(255,255,255,.18)";
+      mx.fillRect(0, 0, mini.width, mini.height);
+    }
+    miniCtx.drawImage(miniTerrain, 0, 0);
     const sx = mini.width/world.w, sy = mini.height/world.h;
+    const viewW = innerWidth / camera.scale;
+    const viewH = innerHeight / camera.scale;
+    miniCtx.strokeStyle = "rgba(255,255,255,.9)";
+    miniCtx.lineWidth = 1.5;
+    miniCtx.strokeRect(camera.x * sx, camera.y * sy, viewW * sx, viewH * sy);
     miniCtx.fillStyle = "#d5222a"; bosses.forEach(b => { miniCtx.beginPath(); miniCtx.arc(b.x*sx, b.y*sy, 2.4, 0, Math.PI*2); miniCtx.fill(); });
     miniCtx.fillStyle = "#ffe34d"; miniCtx.fillRect(exit.x*sx-2, exit.y*sy-2, 4, 4);
     miniCtx.fillStyle = "#2b78ff"; miniCtx.beginPath(); miniCtx.arc(player.x*sx, player.y*sy, 3, 0, Math.PI*2); miniCtx.fill();
@@ -537,9 +585,17 @@
     document.getElementById("resultTitle").textContent = win ? "突围成功" : "下班失败";
     document.getElementById("resultCopy").textContent = win ? "你穿过快餐荒野，准点抵达出口。今天的工牌很硬。" : "Boss 们完成了今日绩效复盘。再来一局，把路线背下来。";
   }
+  function exitToConfig() {
+    state = "start";
+    pointer.active = false;
+    hud.classList.add("hidden");
+    resultScreen.classList.add("hidden");
+    startScreen.classList.remove("hidden");
+  }
   document.getElementById("startBtn").addEventListener("click", startGame);
   document.getElementById("againBtn").addEventListener("click", startGame);
   document.getElementById("configBtn").addEventListener("click", () => { resultScreen.classList.add("hidden"); startScreen.classList.remove("hidden"); state = "start"; });
+  document.getElementById("exitBtn").addEventListener("click", exitToConfig);
   addEventListener("resize", resize);
   addEventListener("keydown", e => keys.add(e.key.toLowerCase()));
   addEventListener("keyup", e => keys.delete(e.key.toLowerCase()));
