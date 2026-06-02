@@ -26,6 +26,7 @@
     .boss-card.locked { opacity: .52; cursor: not-allowed; }
     .boss-counter { display: grid; place-items: center; min-width: 32px; height: 32px; padding: 0 8px; border-radius: 999px; background: #f4f1e4; color: #304427; font-weight: 900; }
     .boss-card.active .boss-counter { background: #cf262b; color: #fff; }
+    .boss-card.maxed .boss-counter { background: #304427; color: #fff; }
     .boss-minus { position: absolute; right: -8px; top: -8px; width: 28px; height: 28px; border: 0; border-radius: 50%; background: #304427; color: #fff; font-size: 20px; line-height: 1; font-weight: 900; box-shadow: 0 6px 14px rgba(48,68,39,.25); cursor: pointer; display: none; pointer-events: auto; }
     .boss-card.active .boss-minus { display: grid; place-items: center; }
     .intensity-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
@@ -117,6 +118,7 @@
     { id: "hell", name: "地狱星期四", total: 16, desc: "高压挑战" },
     { id: "custom", name: "用户自定义", total: null, desc: "手动配比" }
   ];
+  const BOSS_COUNT_MAX = 4;
   const bossCounts = { burger: 2, rhino: 2, jelly: 2, turtle: 2 };
   let currentIntensity = "crazy";
   const canvas = document.getElementById("gameCanvas");
@@ -207,14 +209,18 @@
   function distributeBossCount(total) {
     const activeIds = BOSS_DEFS.filter(item => item.enabled).map(item => item.id);
     activeIds.forEach(id => bossCounts[id] = 0);
-    for (let i = 0; i < total; i++) {
-      bossCounts[activeIds[i % activeIds.length]]++;
+    const cappedTotal = Math.min(total, activeIds.length * BOSS_COUNT_MAX);
+    for (let i = 0; i < cappedTotal; i++) {
+      const available = activeIds.filter(id => bossCounts[id] < BOSS_COUNT_MAX);
+      if (!available.length) break;
+      bossCounts[available[i % available.length]]++;
     }
   }
   function changeBossCount(id, delta) {
     currentIntensity = "custom";
-    bossCounts[id] = Math.max(0, Math.min(4, (bossCounts[id] || 0) + delta));
-    if (delta > 0 && bossCounts[id] >= 4) showToast("单类 Boss 上限 4 个");
+    const nextCount = (bossCounts[id] || 0) + delta;
+    bossCounts[id] = Math.max(0, Math.min(BOSS_COUNT_MAX, nextCount));
+    if (delta > 0 && nextCount > BOSS_COUNT_MAX) showToast("单类 Boss 上限 4 个");
     renderBossCounts();
   }
   function renderBossCounts() {
@@ -224,6 +230,7 @@
       const count = bossCounts[id] || 0;
       total += count;
       card.classList.toggle("active", count > 0);
+      card.classList.toggle("maxed", count >= BOSS_COUNT_MAX);
       card.querySelector(".boss-counter").textContent = count;
     });
     document.getElementById("bossTotal").textContent = total;
