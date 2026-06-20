@@ -1,0 +1,34 @@
+{
+  "source": "原始地图.png",
+  "ui_grid_image": "原始地图_UI网格.png",
+  "cell_size_px": 24,
+  "major_grid_every_cells": 5,
+  "image_width_px": 941,
+  "image_height_px": 1672,
+  "full_columns": 39,
+  "full_rows": 69,
+  "usable_grid_width_px": 936,
+  "usable_grid_height_px": 1656,
+  "coordinate_origin": "top-left",
+  "movement_unit": "1 grid cell",
+  "player_speed_design": "2 cells/second",
+  "terrain_rules": {
+    "normal_grass": "passable",
+    "wild_grass": "passable_hide_zone",
+    "trees": "blocked",
+    "fences": "blocked",
+    "rocks": "blocked",
+    "water": "blocked_no_fall",
+    "exit_gate": "win_trigger"
+  },
+  "editor_markers": {
+    "start_cell_approx": {
+      "x": 2,
+      "y": 65
+    },
+    "exit_cell_approx": {
+      "x": 36,
+      "y": 2
+    }
+  }
+}

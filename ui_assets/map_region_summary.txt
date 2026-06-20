@@ -1,0 +1,6 @@
+fence: 342737
+rock: 86024
+tree: 200922
+grass: 280724
+water: 91595
+background: 571350

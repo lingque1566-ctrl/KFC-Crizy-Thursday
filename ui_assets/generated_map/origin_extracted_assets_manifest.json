@@ -1,0 +1,393 @@
+[
+  {
+    "file": "ui_assets/generated_map/origin_tree_round_01.png",
+    "label": "圆冠单棵树",
+    "kind": "tree",
+    "sourceBox": [
+      668,
+      298,
+      92,
+      98
+    ],
+    "size": [
+      92,
+      98
+    ],
+    "transparent": true,
+    "note": "从原始地图裁切并透明化；被遮挡或边缘缺失处通过同图像素扩边与柔化补全。"
+  },
+  {
+    "file": "ui_assets/generated_map/origin_tree_pine_01.png",
+    "label": "尖松树",
+    "kind": "tree",
+    "sourceBox": [
+      589,
+      110,
+      64,
+      90
+    ],
+    "size": [
+      64,
+      90
+    ],
+    "transparent": true,
+    "note": "从原始地图裁切并透明化；被遮挡或边缘缺失处通过同图像素扩边与柔化补全。"
+  },
+  {
+    "file": "ui_assets/generated_map/origin_tree_cluster_01.png",
+    "label": "阔叶树簇",
+    "kind": "tree",
+    "sourceBox": [
+      0,
+      306,
+      178,
+      210
+    ],
+    "size": [
+      178,
+      210
+    ],
+    "transparent": true,
+    "note": "从原始地图裁切并透明化；被遮挡或边缘缺失处通过同图像素扩边与柔化补全。"
+  },
+  {
+    "file": "ui_assets/generated_map/origin_tree_cluster_pine_01.png",
+    "label": "针叶树簇",
+    "kind": "tree",
+    "sourceBox": [
+      820,
+      1004,
+      118,
+      186
+    ],
+    "size": [
+      118,
+      186
+    ],
+    "transparent": true,
+    "note": "从原始地图裁切并透明化；被遮挡或边缘缺失处通过同图像素扩边与柔化补全。"
+  },
+  {
+    "file": "ui_assets/generated_map/origin_fence_horizontal_long_01.png",
+    "label": "横向连续栅栏",
+    "kind": "fence",
+    "sourceBox": [
+      39,
+      545,
+      174,
+      56
+    ],
+    "size": [
+      174,
+      56
+    ],
+    "transparent": true,
+    "note": "从原始地图裁切并透明化；被遮挡或边缘缺失处通过同图像素扩边与柔化补全。"
+  },
+  {
+    "file": "ui_assets/generated_map/origin_fence_horizontal_short_01.png",
+    "label": "短横向栅栏",
+    "kind": "fence",
+    "sourceBox": [
+      604,
+      285,
+      156,
+      66
+    ],
+    "size": [
+      156,
+      66
+    ],
+    "transparent": true,
+    "note": "从原始地图裁切并透明化；被遮挡或边缘缺失处通过同图像素扩边与柔化补全。"
+  },
+  {
+    "file": "ui_assets/generated_map/origin_fence_vertical_long_01.png",
+    "label": "纵向连续栅栏",
+    "kind": "fence",
+    "sourceBox": [
+      29,
+      1016,
+      58,
+      174
+    ],
+    "size": [
+      58,
+      174
+    ],
+    "transparent": true,
+    "note": "从原始地图裁切并透明化；被遮挡或边缘缺失处通过同图像素扩边与柔化补全。"
+  },
+  {
+    "file": "ui_assets/generated_map/origin_fence_vertical_short_01.png",
+    "label": "短纵向栅栏",
+    "kind": "fence",
+    "sourceBox": [
+      641,
+      136,
+      66,
+      128
+    ],
+    "size": [
+      66,
+      128
+    ],
+    "transparent": true,
+    "note": "从原始地图裁切并透明化；被遮挡或边缘缺失处通过同图像素扩边与柔化补全。"
+  },
+  {
+    "file": "ui_assets/generated_map/origin_fence_corner_01.png",
+    "label": "转角栅栏",
+    "kind": "fence",
+    "sourceBox": [
+      548,
+      770,
+      160,
+      102
+    ],
+    "size": [
+      160,
+      102
+    ],
+    "transparent": true,
+    "note": "从原始地图裁切并透明化；被遮挡或边缘缺失处通过同图像素扩边与柔化补全。"
+  },
+  {
+    "file": "ui_assets/generated_map/origin_fence_bottom_row_01.png",
+    "label": "底部横排栅栏",
+    "kind": "fence",
+    "sourceBox": [
+      33,
+      1600,
+      190,
+      70
+    ],
+    "size": [
+      190,
+      70
+    ],
+    "transparent": true,
+    "note": "从原始地图裁切并透明化；被遮挡或边缘缺失处通过同图像素扩边与柔化补全。"
+  },
+  {
+    "file": "ui_assets/generated_map/origin_pond_top_01.png",
+    "label": "上方水塘",
+    "kind": "water",
+    "sourceBox": [
+      548,
+      332,
+      205,
+      225
+    ],
+    "size": [
+      205,
+      225
+    ],
+    "transparent": true,
+    "note": "从原始地图裁切并透明化；被遮挡或边缘缺失处通过同图像素扩边与柔化补全。"
+  },
+  {
+    "file": "ui_assets/generated_map/origin_pond_mid_01.png",
+    "label": "中部水塘",
+    "kind": "water",
+    "sourceBox": [
+      390,
+      852,
+      340,
+      230
+    ],
+    "size": [
+      340,
+      230
+    ],
+    "transparent": true,
+    "note": "从原始地图裁切并透明化；被遮挡或边缘缺失处通过同图像素扩边与柔化补全。"
+  },
+  {
+    "file": "ui_assets/generated_map/origin_pond_bottom_01.png",
+    "label": "下方水塘",
+    "kind": "water",
+    "sourceBox": [
+      640,
+      1395,
+      240,
+      205
+    ],
+    "size": [
+      240,
+      205
+    ],
+    "transparent": true,
+    "note": "从原始地图裁切并透明化；被遮挡或边缘缺失处通过同图像素扩边与柔化补全。"
+  },
+  {
+    "file": "ui_assets/generated_map/origin_rock_single_01.png",
+    "label": "单石块",
+    "kind": "rock",
+    "sourceBox": [
+      726,
+      656,
+      70,
+      70
+    ],
+    "size": [
+      54,
+      60
+    ],
+    "transparent": true,
+    "note": "从原始地图裁切并透明化；被遮挡或边缘缺失处通过同图像素扩边与柔化补全。"
+  },
+  {
+    "file": "ui_assets/generated_map/origin_rock_cluster_01.png",
+    "label": "石头簇一",
+    "kind": "rock",
+    "sourceBox": [
+      270,
+      656,
+      122,
+      120
+    ],
+    "size": [
+      114,
+      120
+    ],
+    "transparent": true,
+    "note": "从原始地图裁切并透明化；被遮挡或边缘缺失处通过同图像素扩边与柔化补全。"
+  },
+  {
+    "file": "ui_assets/generated_map/origin_rock_cluster_02.png",
+    "label": "石头簇二",
+    "kind": "rock",
+    "sourceBox": [
+      720,
+      1080,
+      150,
+      105
+    ],
+    "size": [
+      150,
+      105
+    ],
+    "transparent": true,
+    "note": "从原始地图裁切并透明化；被遮挡或边缘缺失处通过同图像素扩边与柔化补全。"
+  },
+  {
+    "file": "ui_assets/generated_map/origin_rock_cluster_top_01.png",
+    "label": "上方石头簇",
+    "kind": "rock",
+    "sourceBox": [
+      296,
+      76,
+      130,
+      110
+    ],
+    "size": [
+      130,
+      110
+    ],
+    "transparent": true,
+    "note": "从原始地图裁切并透明化；被遮挡或边缘缺失处通过同图像素扩边与柔化补全。"
+  },
+  {
+    "file": "ui_assets/generated_map/origin_grass_clump_01.png",
+    "label": "草丛单元一",
+    "kind": "grass",
+    "sourceBox": [
+      178,
+      34,
+      144,
+      145
+    ],
+    "size": [
+      144,
+      145
+    ],
+    "transparent": true,
+    "note": "从原始地图裁切并透明化；被遮挡或边缘缺失处通过同图像素扩边与柔化补全。"
+  },
+  {
+    "file": "ui_assets/generated_map/origin_grass_clump_02.png",
+    "label": "草丛单元二",
+    "kind": "grass",
+    "sourceBox": [
+      382,
+      206,
+      160,
+      120
+    ],
+    "size": [
+      160,
+      120
+    ],
+    "transparent": true,
+    "note": "从原始地图裁切并透明化；被遮挡或边缘缺失处通过同图像素扩边与柔化补全。"
+  },
+  {
+    "file": "ui_assets/generated_map/origin_grass_clump_03.png",
+    "label": "草丛单元三",
+    "kind": "grass",
+    "sourceBox": [
+      754,
+      108,
+      130,
+      155
+    ],
+    "size": [
+      130,
+      155
+    ],
+    "transparent": true,
+    "note": "从原始地图裁切并透明化；被遮挡或边缘缺失处通过同图像素扩边与柔化补全。"
+  },
+  {
+    "file": "ui_assets/generated_map/origin_start_flag_01.png",
+    "label": "起点旗帜",
+    "kind": "marker",
+    "sourceBox": [
+      35,
+      1515,
+      58,
+      95
+    ],
+    "size": [
+      58,
+      95
+    ],
+    "transparent": true,
+    "note": "从原始地图裁切并透明化；被遮挡或边缘缺失处通过同图像素扩边与柔化补全。"
+  },
+  {
+    "file": "ui_assets/generated_map/origin_exit_gate_01.png",
+    "label": "终点拱门",
+    "kind": "marker",
+    "sourceBox": [
+      835,
+      0,
+      104,
+      104
+    ],
+    "size": [
+      104,
+      104
+    ],
+    "transparent": true,
+    "note": "从原始地图裁切并透明化；被遮挡或边缘缺失处通过同图像素扩边与柔化补全。"
+  },
+  {
+    "file": "ui_assets/generated_map/origin_grass_texture_941x1672.png",
+    "label": "原始地图草坪底纹",
+    "kind": "grass_texture",
+    "sourceBox": [
+      0,
+      0,
+      941,
+      1672
+    ],
+    "size": [
+      941,
+      1672
+    ],
+    "transparent": false,
+    "note": "从原始地图干净背景草坪区域采样平铺生成，无池塘、树木、栅栏、石头。"
+  }
+]
