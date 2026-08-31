@@ -10,7 +10,8 @@ ROOT = Path(__file__).resolve().parent
 
 def data_url(path: str) -> str:
     p = ROOT / path
-    mime = "image/jpeg" if p.suffix.lower() in {".jpg", ".jpeg"} else "image/png"
+    suffix = p.suffix.lower()
+    mime = "image/jpeg" if suffix in {".jpg", ".jpeg"} else "image/gif" if suffix == ".gif" else "image/png"
     return f"data:{mime};base64," + base64.b64encode(p.read_bytes()).decode("ascii")
 
 
@@ -19,14 +20,19 @@ grid = json.loads((ROOT / "原始地图_UI网格参数.json").read_text(encoding
 assets = {
     "map": data_url("ui_assets/original_map_for_game.jpg"),
     "mask": data_url("ui_assets/map_passability_mask.png"),
-    "regions": data_url("ui_assets/map_region_classified.png"),
+    "regions": data_url("地图区域划分.jpg"),
     "playerFront": data_url("ui_assets/player_matingti_front.png"),
     "playerBack": data_url("ui_assets/player_matingti_back.png"),
     "playerSide": data_url("ui_assets/player_matingti_side.png"),
+    "fries": data_url("ui_assets/boss_1_薯条虫.png"),
     "burger": data_url("ui_assets/boss_2_汉堡豹.png"),
     "jelly": data_url("ui_assets/boss_3_可乐水母.png"),
     "rhino": data_url("ui_assets/boss_4_炸鸡犀牛.png"),
+    "bat": data_url("ui_assets/boss_5_炸鸡翼蝠.png"),
     "turtle": data_url("ui_assets/boss_6_鸡块龟.png"),
+    "hamster": data_url("ui_assets/boss_7_鸡米花仓鼠.png"),
+    "lion": data_url("ui_assets/boss_8_原味鸡狮.png"),
+    "owl": data_url("ui_assets/boss_9_蛋挞鸮.png"),
 }
 
 html = f"""<!doctype html>
@@ -166,15 +172,15 @@ html = f"""<!doctype html>
   const ASSETS = {json.dumps(assets, ensure_ascii=False)};
   const GRID = {json.dumps(grid, ensure_ascii=False)};
   const BOSS_DEFS = [
+    {{ id: "fries", name: "薯条虫", img: ASSETS.fries, desc: "贴身持续啃咬", enabled: true }},
     {{ id: "burger", name: "汉堡豹", img: ASSETS.burger, desc: "直线冲刺，撞墙折返", enabled: true }},
+    {{ id: "jelly", name: "可乐水母", img: ASSETS.jelly, desc: "水域弹出 2 格", enabled: true }},
     {{ id: "rhino", name: "炸鸡犀牛", img: ASSETS.rhino, desc: "红圈预警后震地", enabled: true }},
-    {{ id: "jelly", name: "可乐水母", img: ASSETS.jelly, desc: "岸边弹出 2 格", enabled: true }},
+    {{ id: "bat", name: "炸鸡翼蝠", img: ASSETS.bat, desc: "树冠环形飞行", enabled: true }},
     {{ id: "turtle", name: "鸡块龟", img: ASSETS.turtle, desc: "碰到后旋转反弹", enabled: true }},
-    {{ id: "fries", name: "薯条虫", img: ASSETS.burger, desc: "后续版本", enabled: false }},
-    {{ id: "bat", name: "炸鸡翼蝠", img: ASSETS.rhino, desc: "后续版本", enabled: false }},
-    {{ id: "hamster", name: "鸡米花仓鼠", img: ASSETS.turtle, desc: "后续版本", enabled: false }},
-    {{ id: "lion", name: "原味鸡狮", img: ASSETS.burger, desc: "后续版本", enabled: false }},
-    {{ id: "owl", name: "蛋挞鸮", img: ASSETS.jelly, desc: "后续版本", enabled: false }}
+    {{ id: "hamster", name: "鸡米花仓鼠", img: ASSETS.hamster, desc: "跟随并啃草", enabled: true }},
+    {{ id: "lion", name: "原味鸡狮", img: ASSETS.lion, desc: "警惕后直线追捕", enabled: true }},
+    {{ id: "owl", name: "蛋挞鸮", img: ASSETS.owl, desc: "3x3 降落抓捕", enabled: true }}
   ];
   const INTENSITY_PRESETS = [
     {{ id: "normal", name: "普通星期四", total: 5, desc: "轻松摸鱼" }},
@@ -196,7 +202,7 @@ html = f"""<!doctype html>
   const BOSS_BY_ID = Object.fromEntries(BOSS_DEFS.map(item => [item.id, item]));
   const BOSS_NAMES = Object.fromEntries(BOSS_DEFS.map(item => [item.id, item.name]));
   const BOSS_COUNT_MAX = 4;
-  const bossCounts = {{ burger: 2, rhino: 2, jelly: 2, turtle: 2 }};
+  const bossCounts = {{ fries: 1, burger: 1, jelly: 1, rhino: 1, bat: 1, turtle: 1, hamster: 1, lion: 1, owl: 0 }};
   let currentIntensity = "crazy";
   const canvas = document.getElementById("gameCanvas");
   const ctx = canvas.getContext("2d");
@@ -221,8 +227,8 @@ html = f"""<!doctype html>
   let camera = {{ x: 0, y: 0, scale: 1, shake: 0 }};
   let keys = new Set();
   let pointer = {{ active: false, id: null, sx: 0, sy: 0, x: 0, y: 0 }};
-  let config = {{ bosses: ["burger", "rhino", "jelly", "turtle"], count: 8 }};
-  let player, bosses, armors, warnings, particles, rngSeed, elapsed = 0, loseLineCursor = 0, defeatedBy = null;
+  let config = {{ bosses: ["fries", "burger", "jelly", "rhino", "bat", "turtle", "hamster", "lion"], count: 8 }};
+  let player, bosses, armors, warnings, particles, obstacleShakes, grassSways, eatenGrass, rngSeed, elapsed = 0, loseLineCursor = 0, defeatedBy = null, startPoint = null, goalGuideTime = 0;
 
   function loadImage(src) {{
     return new Promise((resolve, reject) => {{
@@ -340,15 +346,29 @@ html = f"""<!doctype html>
     const d = dataObj.data;
     return [d[i], d[i + 1], d[i + 2], d[i + 3]];
   }}
-  function isPassable(x, y) {{
-    const p = pixel(off.mask, x, y);
-    return p[0] > 160 && p[1] > 160 && p[2] > 160;
+  const REGION_COLORS = {{
+    fence: [244, 212, 123],
+    rock: [100, 100, 100],
+    tree: [46, 116, 81],
+    grass: [115, 185, 149],
+    water: [115, 150, 185],
+    background: [255, 255, 255]
+  }};
+  function nearestRegion(p) {{
+    let best = "background", bestD = Infinity;
+    for (const [name, c] of Object.entries(REGION_COLORS)) {{
+      const d = (p[0]-c[0])*(p[0]-c[0]) + (p[1]-c[1])*(p[1]-c[1]) + (p[2]-c[2])*(p[2]-c[2]);
+      if (d < bestD) {{ bestD = d; best = name; }}
+    }}
+    return best;
   }}
   function regionAt(x, y) {{
     const p = pixel(off.regions, x, y);
-    if (p[0] > 105 && p[0] < 130 && p[1] > 175 && p[1] < 200 && p[2] > 135 && p[2] < 165) return "grass";
-    if (p[0] > 105 && p[0] < 130 && p[1] > 135 && p[1] < 165 && p[2] > 175 && p[2] < 195) return "water";
-    return isPassable(x, y) ? "background" : "blocked";
+    return nearestRegion(p);
+  }}
+  function isPassable(x, y) {{
+    const r = regionAt(x, y);
+    return r === "background" || r === "grass";
   }}
   function canStand(x, y, r = 10) {{
     const samples = [
@@ -373,7 +393,10 @@ html = f"""<!doctype html>
     }}
     return {{ x, y }};
   }}
-  function isGrass(x, y) {{ return regionAt(x, y) === "grass"; }}
+  function grassKey(x, y) {{ return `${{Math.round(x / cell)}}:${{Math.round(y / cell)}}`; }}
+  function markGrassEaten(x, y) {{ eatenGrass.add(grassKey(x, y)); }}
+  function isGrassEaten(x, y) {{ return eatenGrass && eatenGrass.has(grassKey(x, y)); }}
+  function isGrass(x, y) {{ return regionAt(x, y) === "grass" && !isGrassEaten(x, y); }}
   function isWater(x, y) {{ return regionAt(x, y) === "water"; }}
   function findSpot(nearWater = false) {{
     for (let tries = 0; tries < 5000; tries++) {{
@@ -418,10 +441,11 @@ html = f"""<!doctype html>
     config.count = config.bosses.length;
     rngSeed = 123456789 + config.count * 97 + config.bosses.join("").length;
     const start = findNearestStandable(GRID.editor_markers.start_cell_approx.x * cell + 12, GRID.editor_markers.start_cell_approx.y * cell + 12, 7);
+    startPoint = {{ x: start.x, y: start.y }};
     player = {{ x: start.x, y: start.y, dir: "front", hp: 10, shield: 0, inv: 0, hidden: false, hurtFlash: 0 }};
     elapsed = 0;
     defeatedBy = null;
-    bosses = []; armors = []; warnings = []; particles = [];
+    bosses = []; armors = []; warnings = []; particles = []; obstacleShakes = []; grassSways = []; eatenGrass = new Set();
     const armorCount = config.count >= 15 ? 7 : config.count >= 10 ? 5 : 4;
     for (let i = 0; i < armorCount; i++) armors.push({{ ...findSpot(false), taken: false, pulse: rand() * 10 }});
     for (let i = 0; i < config.count; i++) {{
@@ -430,15 +454,17 @@ html = f"""<!doctype html>
       bosses.push(makeBoss(type, p.x, p.y, i));
     }}
     state = "game";
+    goalGuideTime = 7;
     startScreen.classList.add("hidden");
     resultScreen.classList.add("hidden");
     hud.classList.remove("hidden");
-    showToast("按住任意位置拖动移动，冲到右上角出口");
+    showToast("目标：避开 Boss，沿小地图找到右上方出口");
     updateHud();
   }}
   function makeBoss(type, x, y, i) {{
     const dir = [[1,0],[-1,0],[0,1],[0,-1]][i % 4];
-    return {{ type, x, y, ox: x, oy: y, vx: dir[0], vy: dir[1], phase: rand() * 5, cd: rand() * 2, state: "idle", stun: 0, inv: 0, size: type === "rhino" ? 56 : 48, angle: 0, warning: 0 }};
+    const sizeMap = {{ rhino: 58, lion: 58, bat: 50, owl: 50, fries: 44, hamster: 44, turtle: 48, burger: 50, jelly: 48 }};
+    return {{ type, x, y, ox: x, oy: y, vx: dir[0], vy: dir[1], phase: rand() * 5, cd: rand() * 2, state: "idle", stun: 0, inv: 0, size: sizeMap[type] || 48, angle: 0, warning: 0, bite: 0, attached: false, trail: [], targetX: x, targetY: y, skill: rand() * 3, active: true }};
   }}
   function getInputVector() {{
     let x = 0, y = 0;
@@ -468,6 +494,10 @@ html = f"""<!doctype html>
     if (canStand(nx, ny, r)) {{ obj.x = nx; obj.y = ny; return true; }}
     if (canStand(obj.x + dx, obj.y, r)) {{ obj.x += dx; return true; }}
     if (canStand(obj.x, obj.y + dy, r)) {{ obj.y += dy; return true; }}
+    const hitRegion = regionAt(nx, ny);
+    if (obj === player && ["fence", "tree", "rock"].includes(hitRegion)) {{
+      obstacleShakes.push({{ x: nx, y: ny, type: hitRegion, t: 0.36, dur: 0.36, size: hitRegion === "tree" ? 64 : 44 }});
+    }}
     return false;
   }}
   function damage(amount, sourceType = null) {{
@@ -490,6 +520,7 @@ html = f"""<!doctype html>
     elapsed += dt;
     const v = getInputVector();
     const speed = cell * 2;
+    player.moving = Math.abs(v.x) + Math.abs(v.y) > 0.05;
     tryMove(player, v.x * speed * dt, v.y * speed * dt, 7);
     if (Math.abs(v.x) > Math.abs(v.y)) {{
       if (v.x < -0.1) player.dir = "left"; else if (v.x > 0.1) player.dir = "right";
@@ -497,9 +528,15 @@ html = f"""<!doctype html>
       if (v.y < -0.1) player.dir = "back"; else if (v.y > 0.1) player.dir = "front";
     }}
     player.hidden = isGrass(player.x, player.y);
+    if (player.hidden && player.moving && (!grassSways.length || grassSways[grassSways.length - 1].t < 0.42)) {{
+      grassSways.push({{ x: player.x, y: player.y, t: 0.62, dur: 0.62 }});
+    }}
     player.inv = Math.max(0, player.inv - dt);
     player.hurtFlash = Math.max(0, player.hurtFlash - dt);
+    goalGuideTime = Math.max(0, goalGuideTime - dt);
     camera.shake = Math.max(0, camera.shake - dt);
+    obstacleShakes = obstacleShakes.filter(e => (e.t -= dt) > 0);
+    grassSways = grassSways.filter(e => (e.t -= dt) > 0);
     for (const a of armors) {{
       a.pulse += dt;
       if (!a.taken && Math.hypot(player.x - a.x, player.y - a.y) < 26) {{
@@ -515,7 +552,22 @@ html = f"""<!doctype html>
   function updateBoss(b, dt) {{
     b.phase += dt; b.cd -= dt; b.inv = Math.max(0, b.inv - dt); b.stun = Math.max(0, b.stun - dt);
     const hitPlayer = Math.hypot(player.x - b.x, player.y - b.y) < (b.size * 0.46 + 12);
-    if (b.type === "burger") {{
+    if (!b.active) return;
+    if (b.type === "fries") {{
+      if (player.hidden && Math.hypot(player.x - b.x, player.y - b.y) < cell * 2.2) {{
+        markGrassEaten(player.x, player.y);
+        particles.push({{ x: player.x, y: player.y, t: .8, text: "啃草" }});
+        b.active = false;
+        return;
+      }}
+      if (hitPlayer) {{
+        b.bite -= dt;
+        if (b.bite <= 0) {{ damage(.34, b.type); b.bite = 3; particles.push({{ x: b.x, y: b.y, t: .7, text: "咬" }}); }}
+      }} else {{
+        if (rand() < .012) {{ const dirs = [[1,0],[-1,0],[0,1],[0,-1]]; const d = dirs[(rand()*4)|0]; b.vx=d[0]; b.vy=d[1]; }}
+        if (!tryMove(b, b.vx * cell * .8 * dt, b.vy * cell * .8 * dt, 12)) {{ b.vx *= -1; b.vy *= -1; }}
+      }}
+    }} else if (b.type === "burger") {{
       const sp = cell * 2.4;
       if (b.cd < 0) {{ warnings.push({{ kind: "line", x: b.x, y: b.y, vx: b.vx, vy: b.vy, t: .35 }}); b.cd = 2.6; }}
       const moved = tryMove(b, b.vx * sp * dt, b.vy * sp * dt, 16);
@@ -547,6 +599,54 @@ html = f"""<!doctype html>
       const ny = b.oy + Math.cos(b.phase * .7) * 12;
       if (isWater(nx, ny)) {{ b.x = nx; b.y = ny; }}
       else {{ b.ox = b.x; b.oy = b.y; }}
+    }} else if (b.type === "bat") {{
+      b.x = b.ox + Math.sin(b.phase * 1.1) * 10;
+      b.y = b.oy + Math.cos(b.phase * 1.4) * 8;
+      if (b.cd < 0) {{ b.state = "orbit"; b.skill = 5; b.cd = 10; }}
+      if (b.state === "orbit") {{
+        b.skill -= dt;
+        warnings.push({{ kind: "orbit", x: b.x, y: b.y, r: cell * 2, t: .12 }});
+        const ox = b.x + Math.cos(b.phase * 3) * cell * 2;
+        const oy = b.y + Math.sin(b.phase * 3) * cell * 2;
+        if (Math.hypot(player.x - ox, player.y - oy) < 28) damage(1, b.type);
+        if (b.skill <= 0) b.state = "idle";
+      }}
+    }} else if (b.type === "hamster") {{
+      const dx = player.x - b.x, dy = player.y - b.y;
+      const dist = Math.hypot(dx, dy) || 1;
+      if (dist < cell * 2.4) b.attached = true;
+      if (b.attached && dist > cell * 1.4) tryMove(b, dx / dist * cell * 1.35 * dt, dy / dist * cell * 1.35 * dt, 12);
+      if (player.hidden && b.attached && (!b.trail.length || b.trail[b.trail.length - 1] !== grassKey(player.x, player.y))) {{
+        b.trail.push(grassKey(player.x, player.y));
+        markGrassEaten(player.x, player.y);
+        particles.push({{ x: player.x, y: player.y, t: .7, text: "秃" }});
+        if (b.trail.length > 2) b.trail.shift();
+      }}
+    }} else if (b.type === "lion") {{
+      const dx = player.x - b.x, dy = player.y - b.y;
+      const dist = Math.hypot(dx, dy) || 1;
+      if (b.state !== "chase" && dist < cell * 8 && !player.hidden) {{ b.state = "chase"; b.cd = 6; warnings.push({{ kind: "line", x: b.x, y: b.y, vx: dx / dist, vy: dy / dist, t: .35, len: Math.min(dist, cell * 8) }}); }}
+      if (b.state === "chase") {{
+        if (player.hidden || b.cd < 0 || dist > cell * 20) {{ b.state = "idle"; particles.push({{ x: b.x, y: b.y, t: .7, text: "?" }}); }}
+        else {{
+          tryMove(b, dx / dist * cell * 2 * dt, dy / dist * cell * 2 * dt, 18);
+          if (hitPlayer) {{ damage(1, b.type); b.state = "idle"; b.x = b.ox; b.y = b.oy; }}
+        }}
+      }} else {{
+        if (rand() < .01) {{ const dirs = [[1,0],[-1,0],[0,1],[0,-1]]; const d = dirs[(rand()*4)|0]; b.vx=d[0]; b.vy=d[1]; }}
+        if (!tryMove(b, b.vx * cell * 1.1 * dt, b.vy * cell * 1.1 * dt, 18)) {{ b.vx *= -1; b.vy *= -1; }}
+      }}
+    }} else if (b.type === "owl") {{
+      if (b.cd < 0) {{
+        const tx = Math.max(40, Math.min(world.w - 40, player.x + (rand() - .5) * cell * 5));
+        const ty = Math.max(140, Math.min(world.h - 140, player.y + (rand() - .5) * cell * 5));
+        warnings.push({{ kind: "square", x: tx, y: ty, r: cell * 1.5, t: 3, source: b.type }});
+        b.x = tx; b.y = ty - 80; b.targetX = tx; b.targetY = ty; b.cd = 60;
+        setTimeout(() => {{
+          if (state === "game" && !player.hidden && Math.abs(player.x - tx) < cell * 1.5 && Math.abs(player.y - ty) < cell * 1.5) damage(1, "owl");
+        }}, 3000);
+      }}
+      b.x += (b.targetX - b.x) * .04; b.y += (b.targetY - 80 + Math.sin(b.phase * 2) * 10 - b.y) * .04;
     }} else if (b.type === "turtle") {{
       if (b.stun > 0) return;
       if (b.state === "idle" && hitPlayer) {{
@@ -581,17 +681,21 @@ html = f"""<!doctype html>
     ctx.scale(camera.scale, camera.scale);
     ctx.translate(-camera.x, -camera.y);
     ctx.drawImage(img.map, 0, 0);
+    drawObstacleShakes();
+    drawGrassSways();
     drawExit();
     drawArmors();
     drawWarnings();
     bosses.forEach(drawBoss);
     drawPlayer();
+    drawParticles();
     ctx.restore();
     if (player.hurtFlash > 0) {{
       ctx.fillStyle = `rgba(218, 31, 39, ${{player.hurtFlash * .7}})`;
       ctx.fillRect(0, 0, innerWidth, innerHeight);
     }}
     drawMiniMap();
+    drawGoalGuide();
   }}
   function drawExit() {{
     ctx.save();
@@ -621,23 +725,89 @@ html = f"""<!doctype html>
     for (const w of warnings) {{
       ctx.save(); ctx.globalAlpha = Math.min(.55, w.t * 1.5); ctx.fillStyle = "rgba(220,35,42,.42)"; ctx.strokeStyle = "rgba(220,35,42,.9)"; ctx.lineWidth = 3;
       if (w.kind === "circle") {{ ctx.beginPath(); ctx.arc(w.x, w.y, w.r, 0, Math.PI*2); ctx.fill(); ctx.stroke(); }}
+      else if (w.kind === "square") {{ ctx.fillRect(w.x - w.r, w.y - w.r, w.r * 2, w.r * 2); ctx.strokeRect(w.x - w.r, w.y - w.r, w.r * 2, w.r * 2); }}
+      else if (w.kind === "orbit") {{ ctx.setLineDash([8, 7]); ctx.beginPath(); ctx.arc(w.x, w.y, w.r, 0, Math.PI*2); ctx.stroke(); }}
       else {{ const len = w.len || cell * 5; ctx.beginPath(); ctx.moveTo(w.x, w.y); ctx.lineTo(w.x + w.vx * len, w.y + w.vy * len); ctx.stroke(); }}
       ctx.restore();
     }}
   }}
-  function drawSprite(im, x, y, w, h, flip=false, alpha=1, angle=0) {{
-    ctx.save(); ctx.translate(x, y); ctx.rotate(angle); ctx.globalAlpha = alpha; if (flip) ctx.scale(-1, 1); ctx.drawImage(im, -w/2, -h, w, h); ctx.restore();
+  function drawObstacleShakes() {{
+    for (const e of obstacleShakes) {{
+      const p = Math.max(0, e.t / e.dur);
+      const amp = (e.type === "tree" ? 8 : 6) * p;
+      const dx = Math.sin((1 - p) * Math.PI * 6) * amp;
+      const s = e.size;
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(e.x - s / 2, e.y - s / 2, s, s);
+      ctx.clip();
+      ctx.drawImage(img.map, dx, 0);
+      ctx.restore();
+    }}
+  }}
+  function drawGrassSways() {{
+    for (const g of grassSways) {{
+      const p = Math.max(0, g.t / g.dur);
+      const sway = Math.sin((1 - p) * Math.PI * 5) * 7 * p;
+      ctx.save();
+      ctx.globalAlpha = .55 * p;
+      ctx.strokeStyle = "rgba(39, 92, 55, .78)";
+      ctx.lineWidth = 3;
+      ctx.lineCap = "round";
+      for (let i = -2; i <= 2; i++) {{
+        const bx = g.x + i * 7;
+        const by = g.y - 6 + Math.abs(i) * 2;
+        ctx.beginPath();
+        ctx.moveTo(bx, by + 18);
+        ctx.quadraticCurveTo(bx + sway * .35, by + 7, bx + sway + i * 2, by - 8);
+        ctx.stroke();
+      }}
+      ctx.restore();
+    }}
+  }}
+  function drawParticles() {{
+    ctx.save();
+    ctx.font = "900 15px sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    for (const p of particles) {{
+      const alpha = Math.max(0, Math.min(1, p.t / .8));
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = "#fff8d8";
+      ctx.strokeStyle = "rgba(41, 58, 34, .72)";
+      ctx.lineWidth = 4;
+      ctx.strokeText(p.text, p.x, p.y - 34 - (1 - alpha) * 18);
+      ctx.fillText(p.text, p.x, p.y - 34 - (1 - alpha) * 18);
+    }}
+    ctx.restore();
+  }}
+  function drawSprite(im, x, y, w, h, flip=false, alpha=1, angle=0, sx=1, sy=1) {{
+    ctx.save(); ctx.translate(x, y); ctx.rotate(angle); ctx.globalAlpha = alpha; ctx.scale((flip ? -1 : 1) * sx, sy); ctx.drawImage(im, -w/2, -h, w, h); ctx.restore();
   }}
   function drawBoss(b) {{
-    const map = {{ burger: img.burger, rhino: img.rhino, jelly: img.jelly, turtle: img.turtle }};
+    if (!b.active) return;
+    const map = {{ fries: img.fries, burger: img.burger, jelly: img.jelly, rhino: img.rhino, bat: img.bat, turtle: img.turtle, hamster: img.hamster, lion: img.lion, owl: img.owl }};
     const h = b.size * 1.25, w = b.size;
-    drawSprite(map[b.type], b.x, b.y + 16, w, h, b.vx > 0 && b.type !== "jelly", 1, b.type === "turtle" && b.state === "spin" ? b.angle : 0);
+    let bob = Math.sin(b.phase * 4) * 2;
+    let angle = 0;
+    if (b.type === "jelly") bob = Math.sin(b.phase * 3) * 5;
+    if (b.type === "bat" || b.type === "owl") bob = Math.sin(b.phase * 6) * 7;
+    if (b.type === "turtle") {{ angle = b.state === "spin" ? b.angle : Math.sin(b.phase * 2) * .04; bob = b.state === "spin" ? 0 : Math.sin(b.phase * 2) * 2; }}
+    ctx.save();
+    ctx.globalAlpha = .18;
+    ctx.fillStyle = "#102820";
+    ctx.beginPath();
+    ctx.ellipse(b.x, b.y + 14, w * .38, 7, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+    drawSprite(map[b.type], b.x, b.y + 16 + bob, w, h, b.vx > 0 && !["jelly", "owl"].includes(b.type), 1, angle);
   }}
   function drawPlayer() {{
     let im = img.playerFront, flip = false;
     if (player.dir === "back") im = img.playerBack;
-    if (player.dir === "left" || player.dir === "right") {{ im = img.playerSide; flip = player.dir === "right"; }}
+    else if (player.dir === "left" || player.dir === "right") {{ im = img.playerSide; flip = player.dir === "right"; }}
     const alpha = player.hidden ? .48 : 1;
+    const bob = Math.sin(last / 320) * 1.0;
     if (player.shield > 0) {{
       const pulse = .55 + Math.sin(last / 180) * .12;
       ctx.save();
@@ -660,7 +830,7 @@ html = f"""<!doctype html>
       ctx.restore();
     }}
     if (player.inv > 0 && Math.floor(player.inv * 18) % 2 === 0) ctx.globalCompositeOperation = "screen";
-    drawSprite(im, player.x, player.y + 20, 42, 74, flip, alpha);
+    drawSprite(im, player.x, player.y + 20 + bob, 42, 74, flip, alpha);
     ctx.globalCompositeOperation = "source-over";
   }}
   function drawMiniMap() {{
@@ -681,13 +851,111 @@ html = f"""<!doctype html>
     miniCtx.strokeRect(camera.x * sx, camera.y * sy, viewW * sx, viewH * sy);
     miniCtx.fillStyle = "rgba(211, 34, 42, .95)";
     bosses.forEach(b => {{ miniCtx.beginPath(); miniCtx.arc(b.x*sx, b.y*sy, 2.2, 0, Math.PI*2); miniCtx.fill(); }});
+    if (startPoint) {{
+      miniCtx.save();
+      miniCtx.translate(startPoint.x*sx, startPoint.y*sy);
+      const startPulse = .8 + Math.sin(last / 220) * .2;
+      miniCtx.globalAlpha = .95;
+      miniCtx.fillStyle = "rgba(43, 120, 255, .18)";
+      miniCtx.strokeStyle = "rgba(255,255,255,.96)";
+      miniCtx.lineWidth = 2;
+      miniCtx.beginPath(); miniCtx.arc(0, 0, 8 + startPulse * 2, 0, Math.PI*2); miniCtx.fill(); miniCtx.stroke();
+      miniCtx.fillStyle = "#2b78ff";
+      miniCtx.strokeStyle = "rgba(255,255,255,1)";
+      miniCtx.lineWidth = 1.6;
+      miniCtx.beginPath(); miniCtx.arc(0, 0, 5.6, 0, Math.PI*2); miniCtx.fill(); miniCtx.stroke();
+      miniCtx.fillStyle = "rgba(20, 36, 30, .78)";
+      roundRect(miniCtx, 7, -8, 26, 16, 8);
+      miniCtx.fill();
+      miniCtx.fillStyle = "rgba(255,255,255,.96)";
+      miniCtx.font = "900 9px sans-serif";
+      miniCtx.textBaseline = "middle";
+      miniCtx.fillText("起点", 20, 0);
+      miniCtx.restore();
+    }}
+    miniCtx.save();
+    miniCtx.translate(exit.x*sx, exit.y*sy);
+    miniCtx.globalAlpha = .86 + Math.sin(last / 180) * .14;
     miniCtx.fillStyle = "#f7d64a";
-    miniCtx.beginPath(); miniCtx.arc(exit.x*sx, exit.y*sy, 2.8, 0, Math.PI*2); miniCtx.fill();
+    miniCtx.strokeStyle = "rgba(90, 54, 12, .75)";
+    miniCtx.lineWidth = 1.4;
+    miniCtx.beginPath(); miniCtx.arc(0, 0, 4.2, 0, Math.PI*2); miniCtx.fill(); miniCtx.stroke();
+    miniCtx.fillStyle = "rgba(255,255,255,.96)";
+    miniCtx.font = "900 9px sans-serif";
+    miniCtx.fillText("出", 5, 3);
+    miniCtx.restore();
     miniCtx.fillStyle = "#2b78ff";
     miniCtx.strokeStyle = "rgba(255,255,255,.9)";
     miniCtx.lineWidth = 1.2;
     miniCtx.beginPath(); miniCtx.arc(player.x*sx, player.y*sy, 3.4, 0, Math.PI*2); miniCtx.fill(); miniCtx.stroke();
     miniCtx.restore();
+  }}
+  function drawGoalGuide() {{
+    if (!goalGuideTime || state !== "game") return;
+    const alpha = Math.min(1, goalGuideTime / 1.4);
+    const ex = (exit.x - camera.x) * camera.scale;
+    const ey = (exit.y - camera.y) * camera.scale;
+    const sx0 = startPoint ? (startPoint.x - camera.x) * camera.scale : 0;
+    const sy0 = startPoint ? (startPoint.y - camera.y) * camera.scale : 0;
+    const visible = ex > 28 && ex < innerWidth - 28 && ey > 28 && ey < innerHeight - 28;
+    ctx.save();
+    ctx.globalAlpha = .9 * alpha;
+    ctx.font = "900 14px sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    if (startPoint && sx0 > 18 && sx0 < innerWidth - 18 && sy0 > 18 && sy0 < innerHeight - 18) {{
+      ctx.save();
+      ctx.globalAlpha = .88 * alpha;
+      ctx.fillStyle = "rgba(43, 120, 255, .24)";
+      ctx.strokeStyle = "rgba(255,255,255,.95)";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(sx0, sy0, 24 + Math.sin(last / 190) * 3, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = "rgba(24, 49, 41, .86)";
+      roundRect(ctx, sx0 - 44, sy0 - 54, 88, 28, 14);
+      ctx.fill();
+      ctx.fillStyle = "#fff8d8";
+      ctx.fillText("起点", sx0, sy0 - 40);
+      ctx.restore();
+    }}
+    if (!visible) {{
+      const cx = innerWidth / 2, cy = innerHeight / 2;
+      const ang = Math.atan2(ey - cy, ex - cx);
+      const px = Math.max(72, Math.min(innerWidth - 72, cx + Math.cos(ang) * Math.min(innerWidth * .36, 230)));
+      const py = Math.max(92, Math.min(innerHeight - 72, cy + Math.sin(ang) * Math.min(innerHeight * .34, 230)));
+      ctx.translate(px, py);
+      ctx.rotate(ang);
+      ctx.fillStyle = "rgba(247, 214, 74, .95)";
+      ctx.strokeStyle = "rgba(41, 58, 34, .85)";
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(22, 0); ctx.lineTo(-10, -15); ctx.lineTo(-4, 0); ctx.lineTo(-10, 15); ctx.closePath();
+      ctx.stroke(); ctx.fill();
+      ctx.rotate(-ang);
+      ctx.fillStyle = "rgba(24, 49, 41, .86)";
+      roundRect(ctx, -58, 24, 116, 30, 15);
+      ctx.fill();
+      ctx.fillStyle = "#fff8d8";
+      ctx.fillText("去找出口", 0, 39);
+    }} else {{
+      ctx.fillStyle = "rgba(24, 49, 41, .8)";
+      roundRect(ctx, ex - 54, ey - 54, 108, 28, 14);
+      ctx.fill();
+      ctx.fillStyle = "#fff8d8";
+      ctx.fillText("出口在这里", ex, ey - 40);
+    }}
+    ctx.restore();
+  }}
+  function roundRect(c, x, y, w, h, r) {{
+    c.beginPath();
+    c.moveTo(x + r, y);
+    c.arcTo(x + w, y, x + w, y + h, r);
+    c.arcTo(x + w, y + h, x, y + h, r);
+    c.arcTo(x, y + h, x, y, r);
+    c.arcTo(x, y, x + w, y, r);
+    c.closePath();
   }}
   function loop(t) {{
     const dt = Math.min(.04, (t - last) / 1000 || 0); last = t;
